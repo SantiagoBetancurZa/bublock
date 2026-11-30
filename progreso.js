@@ -19,7 +19,7 @@
   const CLAVE = "gancho:progreso:v1";
   const VERSION = 1;
   const ORDEN = ["muyfacil", "easy", "normal", "dificil", "leyenda"];
-  const ABIERTAS = ["muyfacil", "easy"]; // abiertas desde el principio; las demás se abren en cadena (terminar la anterior)
+  const ABIERTAS = ["muyfacil"]; // abierta desde el principio; las demás se abren en cadena al terminar la anterior (#102: Fácil ya no viene abierta)
   const VIDAS = { muyfacil: 5, easy: 5, normal: 4, dificil: 3, leyenda: 3 };
   const MULT = { muyfacil: 0.5, easy: 1, normal: 2, dificil: 3, leyenda: 5 };
   const PUNTOS = { nivel: 1000, vida: 400, tiempo: 3000, pista: 150, solucion: 500, control: 1000 };
@@ -157,6 +157,13 @@
     }
     // la cadena: terminar una sección abre la siguiente
     for (let i = 0; i + 1 < ORDEN.length; i++) if (e.secciones[ORDEN[i]].completada) e.secciones[ORDEN[i + 1]].desbloqueada = true;
+    // #102: una sección guardada como abierta de cuando Fácil venía abierta se vuelve a cerrar si la anterior no está
+    // terminada y en ella no hay nada jugado (lo ya jugado no se le quita a nadie)
+    for (let i = 1; i < ORDEN.length; i++) {
+      const o = e.secciones[ORDEN[i]], antes = e.secciones[ORDEN[i - 1]];
+      const jugada = o.completada || o.alcanzado > 0 || o.rondas > 0 || !!o.mejor;
+      if (!ABIERTAS.includes(ORDEN[i]) && !antes.completada && !jugada) o.desbloqueada = false;
+    }
     e.ronda = migrarRonda(d.ronda);
     if (e.ronda && !e.secciones[e.ronda.seccion].desbloqueada) e.ronda = null;
     return e;

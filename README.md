@@ -3,8 +3,8 @@
 Juego de un solo botón: eres el gancho de una grúa y armas un edificio con bloques. Mantén para subir, suelta para bajar,
 toca para cambiar de columna. Engancha los bloques en el orden justo, arma la figura del nivel y bájala al hueco.
 
-Esta es la versión 40 (30 nov 2026): el nombre BuBlock con su logo en la bienvenida y el bloque inicial con cara
-(ojos, cejas y diez emociones) y piecitos.
+Esta es la versión 42 (30 nov 2026): el nombre BuBlock con su logo en la bienvenida, el bloque inicial con cara
+(ojos, cejas y diez emociones) y piecitos, y las secciones que se abren en cadena (Fácil ya no viene abierta).
 
 ## Jugar en local
 

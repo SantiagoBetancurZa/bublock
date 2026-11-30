@@ -1025,12 +1025,19 @@
     if (E.pantalla === "juego") lienzo.tabIndex = E.capa ? -1 : 0;
     marcarBotonPausa();
     marcarPartida();
+    avisarUi();
     if (!E.capa) { if (enfocar) enfocarEn(pantallaEl, foco); return; }
     const modc = modCapa(E.capa.tipo);
     capaEl = crear(modc ? modc.html(h, E.capa) : CAPAS[E.capa.tipo](E.capa));
     if (pantallaEl) pantallaEl.after(capaEl); else raiz.prepend(capaEl);
     if (modc && modc.montar) { const l = correr(modc.montar, capaEl, h, E.capa); if (typeof l === "function") limpiarCapa = l; }
     if (enfocar) enfocarEn(capaEl, foco);
+  }
+  // qué pantalla y qué capa se ven (#98): lo oye telemetria.js para medir la atención; nadie más depende de esto
+  function avisarUi() {
+    const d = { pantalla: E.pantalla, capa: E.capa ? E.capa.tipo : null, seccion: E.seccion, k: E.k };
+    window.BB_UI = d;
+    try { document.dispatchEvent(new CustomEvent("bb:ui", { detail: d })); } catch (e) { /* navegador viejo: sin aviso */ }
   }
   // el botón de pausa del HUD: con la pausa abierta suena a cerrar y se lee «Continuar» (la cierra al pulsarlo otra vez)
   function marcarBotonPausa() {
