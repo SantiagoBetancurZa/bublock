@@ -1,0 +1,176 @@
+/* ui/nueva/sinvidas.css · Headache Ball · «sin vidas» (opción B «La obra de la ronda» de ui-nueva/sinvidas-masas.html) con el
+   sistema de la pausa: velo de tinta difuminado, plano blueprint, bloques naranja con contorno blanco, cápsulas de tinta, la
+   pila con la fila nítida abajo y su franja de peligro. Todo bajo .nv-sinvidas, en el escenario de 720 × 1280. */
+
+.nv-sinvidas {
+  --nv-s-tinta: #191C41;
+  --nv-s-boton-q: rgba(25, 28, 65, .55);
+  --nv-s-claro: #EEF5FC;
+  --nv-s-amarillo: #FFD753;
+  --nv-s-naranja: #FF9B29;
+  --nv-s-apagado: #585682;
+  --nv-sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --nv-bisel: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nv-sinvidas .nv-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.nv-sinvidas .nv-ico { display: block; flex: none; }
+
+/* el juego congelado tras el velo de la pausa; contraluz detrás del plano y de la fila nítida */
+.nv-sinvidas .nv-sv-velo {
+  position: absolute; inset: 0; z-index: 0;
+  background: rgba(25, 28, 65, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.nv-sinvidas .nv-sv-contraluz {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 400px 115px at 360px 1108px, rgba(238, 245, 252, .34) 50%, rgba(238, 245, 252, 0) 100%),
+              radial-gradient(ellipse 430px 410px at 360px 520px, rgba(150, 212, 255, .6) 55%, rgba(150, 212, 255, 0) 100%);
+}
+
+/* ── el plano: donde iba el de la pausa ── */
+.nv-sinvidas .nv-sv-plano {
+  position: absolute; z-index: 2;
+  left: 40px; top: calc(200px + var(--mo-seg-arr, 0px));
+  width: 640px; height: 640px;
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--nv-sombra-sol);
+}
+.nv-sinvidas .nv-sv-dibujo,
+.nv-sinvidas .nv-bp-atm { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.nv-sinvidas .nv-bp-fondo { fill: #0064D6; }
+.nv-sinvidas .nv-bp-rejilla { fill: none; stroke: #417BEE; stroke-width: 1; }
+.nv-sinvidas .nv-bp-marco { fill: none; stroke: #417BEE; stroke-width: 4; }
+.nv-sinvidas .nv-bp-esquinas { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: square; }
+.nv-sinvidas .nv-bp-marcas { fill: none; stroke: #FFFFFF; stroke-width: 2; opacity: .6; }
+.nv-sinvidas .nv-sv-suelo { fill: none; stroke: #FFFFFF; stroke-width: 4; }
+.nv-sinvidas .nv-sv-terreno { fill: none; stroke: #FFFFFF; stroke-width: 2; opacity: .35; }
+.nv-sinvidas .nv-bp-luz { background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 255, 255, .18), transparent 100%); }
+.nv-sinvidas .nv-bp-vineta { background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, rgba(0, 0, 0, .12) 100%); }
+.nv-sinvidas .nv-bp-grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: .05;
+}
+
+/* ── la torre: un piso por nivel, cada uno una celda de 30 de alto ── */
+.nv-sinvidas .nv-sv-piso { transform-box: fill-box; transform-origin: 50% 100%; }
+.nv-sinvidas .nv-sv-piso rect { stroke-linejoin: round; }
+.nv-sinvidas .nv-sv-num { font-family: "Black Ops One", sans-serif; text-anchor: middle; dominant-baseline: central; letter-spacing: .02em; }
+/* se conserva: el bloque naranja con contorno blanco de la pausa */
+.nv-sinvidas .nv-sv-piso.is-tuyo rect { fill: var(--nv-s-naranja); stroke: #FFFFFF; stroke-width: 4; }
+.nv-sinvidas .nv-sv-piso.is-tuyo .nv-sv-num { fill: var(--nv-s-tinta); }
+/* el punto de control: amarillo con su bandera */
+.nv-sinvidas .nv-sv-piso.is-control rect { fill: var(--nv-s-amarillo); stroke: #FFFFFF; stroke-width: 4; }
+.nv-sinvidas .nv-sv-piso.is-control :is(.nv-sv-num, .nv-sv-dentro) { fill: var(--nv-s-tinta); color: var(--nv-s-tinta); }
+/* hecho pero se rehace: el contorno naranja a trazos (el bloque que tuviste, sin construir) */
+.nv-sinvidas .nv-sv-piso.is-perdido rect { fill: rgba(25, 28, 65, .22); stroke: #FFB15A; stroke-width: 3.5; stroke-dasharray: 10 8; }
+.nv-sinvidas .nv-sv-piso.is-perdido .nv-sv-num { fill: #FFC27F; }
+/* donde caíste: tinta, borde amarillo y su ✕ */
+.nv-sinvidas .nv-sv-piso.is-caida rect { fill: var(--nv-s-tinta); stroke: var(--nv-s-amarillo); stroke-width: 4; }
+.nv-sinvidas .nv-sv-piso.is-caida :is(.nv-sv-num, .nv-sv-dentro) { fill: var(--nv-s-amarillo); color: var(--nv-s-amarillo); }
+/* lo que falta: a trazos, como lo que aún no se construye */
+.nv-sinvidas .nv-sv-piso.is-falta rect { fill: rgba(255, 255, 255, .10); stroke: rgba(255, 255, 255, .7); stroke-width: 3; stroke-dasharray: 10 8; }
+.nv-sinvidas .nv-sv-piso.is-falta .nv-sv-num { fill: rgba(255, 255, 255, .6); }
+.nv-sinvidas .nv-sv-piso.is-falta .nv-sv-dentro { color: rgba(255, 255, 255, .55); }
+/* las fichas de la derecha (el icono del botón que lleva a ese piso) y la llave de lo que se conserva */
+.nv-sinvidas .nv-sv-ficha { fill: var(--nv-s-tinta); stroke: #FFFFFF; stroke-width: 2; }
+.nv-sinvidas .nv-sv-ficha-ico { color: var(--nv-s-amarillo); }
+.nv-sinvidas .nv-sv-hilo { fill: none; stroke: var(--nv-s-amarillo); stroke-width: 3; }
+.nv-sinvidas .nv-sv-llave { fill: none; stroke: var(--nv-s-amarillo); stroke-width: 4; stroke-linejoin: round; }
+
+/* ── arriba en el plano: el casco × 0, el motivo y el tiempo, en cápsulas de tinta como el HUD ── */
+.nv-sinvidas .nv-sv-cabeza {
+  position: absolute; left: 20px; right: 20px; top: 34px; height: 72px;
+  display: flex; justify-content: center; gap: 16px; pointer-events: none;
+}
+.nv-sinvidas .nv-sv-chip {
+  height: 72px; padding: 0 22px; border-radius: 14px;
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--nv-s-tinta); color: var(--nv-s-claro);
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+}
+.nv-sinvidas .nv-sv-chip b { font: 400 34px/1 "Black Ops One", sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.nv-sinvidas .nv-sv-chip .nv-ico { width: 40px; height: 40px; }
+.nv-sinvidas .nv-sv-vidas .nv-sv-casco { width: 50px; height: 40px; color: var(--nv-s-apagado); }
+.nv-sinvidas .nv-sv-vidas .nv-por { font-size: .62em; opacity: .6; margin-right: 2px; }
+.nv-sinvidas .nv-sv-motivo { padding: 0 16px; color: var(--nv-s-amarillo); }
+.nv-sinvidas .nv-sv-motivo .nv-ico { width: 44px; height: 44px; }
+
+/* ── la pila (los tres lugares de la pausa) ── */
+.nv-sinvidas .nv-sv-pila { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.nv-sinvidas .nv-fila {
+  position: absolute; display: flex; gap: 16px; pointer-events: auto;
+  transition: left .3s, top .3s, width .3s, height .3s, opacity .3s, filter .3s;
+}
+.nv-sinvidas .nv-fila[data-lugar="0"] { left: 40px;  top: 1048px; width: 640px; height: 120px; --nv-i: 56px; --nv-f: 52px; }
+.nv-sinvidas .nv-fila[data-lugar="1"] { left: 88px;  top: 952px;  width: 544px; height: 80px;  --nv-i: 40px; --nv-f: 36px; }
+.nv-sinvidas .nv-fila[data-lugar="2"] { left: 136px; top: 872px;  width: 448px; height: 64px;  --nv-i: 32px; --nv-f: 28px; }
+.nv-sinvidas .nv-fila:not([data-lugar="0"]) { opacity: .55; filter: blur(1.5px); }
+
+.nv-sinvidas .nv-boton {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 14px;
+  display: grid; place-items: center; align-content: center; gap: 6px;
+  background: var(--nv-s-boton-q); color: var(--nv-s-claro);
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.nv-sinvidas .nv-fila[data-lugar="0"] .nv-boton {
+  background: repeating-linear-gradient(-45deg, #191C41 0 10px, #FFD753 10px 20px) left bottom / 100% 14px no-repeat, var(--nv-s-tinta);
+  padding-bottom: 14px;
+}
+.nv-sinvidas .nv-sv-et { display: inline-flex; align-items: center; gap: .3em; }
+.nv-sinvidas .nv-sv-et .nv-ico { width: var(--nv-i); height: var(--nv-i); transition: width .3s, height .3s; }
+.nv-sinvidas .nv-sv-et b { font: 400 var(--nv-f)/1 "Black Ops One", sans-serif; letter-spacing: .02em; transition: font-size .3s; }
+/* el coste de seguir desde el punto de control: −1000 × multiplicador y la ronda sin 3 estrellas */
+.nv-sinvidas .nv-sv-coste { display: inline-flex; align-items: center; gap: 8px; color: var(--nv-s-amarillo); }
+.nv-sinvidas .nv-sv-coste .nv-ico { width: 24px; height: 24px; }
+.nv-sinvidas .nv-sv-coste span { font: 400 24px/1 "Black Ops One", sans-serif; letter-spacing: .02em; }
+.nv-sinvidas .nv-sv-coste .nv-sv-punto { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; margin: 0 4px; }
+.nv-sinvidas .nv-sv-sin3 { display: block; width: 69px; height: 24px; overflow: visible; }
+.nv-sinvidas .nv-fila:not([data-lugar="0"]) .nv-sv-coste { display: none; }
+
+/* pulsado (ui.js pone is-presionado al bajar el dedo) */
+.nv-sinvidas .nv-fila[data-lugar="0"] .nv-boton:is(.is-presionado, :active) { transform: translateY(3px); box-shadow: var(--nv-bisel); }
+@media (hover: hover) {
+  .nv-sinvidas .nv-fila:not([data-lugar="0"]):hover { opacity: .8; }
+}
+
+/* ── la coreografía de entrada (solo la primera vez y con movimiento): el velo, el plano, la torre piso a piso, el ✕ y la pila ── */
+.nv-sinvidas.is-entrando .nv-sv-velo { animation: nv-sv-aparece 260ms ease-out both; }
+.nv-sinvidas.is-entrando .nv-sv-plano { animation: nv-sv-plano 380ms cubic-bezier(.2, .8, .3, 1) 60ms both; }
+.nv-sinvidas.is-entrando .nv-sv-chip { animation: nv-sv-golpe 420ms cubic-bezier(.2, .8, .3, 1.2) 200ms both; }
+.nv-sinvidas.is-entrando .nv-sv-piso { animation: nv-sv-piso 260ms cubic-bezier(.2, .8, .3, 1) calc(320ms + var(--i) * 45ms) both; }
+.nv-sinvidas.is-entrando .nv-sv-piso.is-caida { animation: nv-sv-piso 260ms cubic-bezier(.2, .8, .3, 1) calc(320ms + var(--i) * 45ms) both,
+                                                         nv-sv-tiembla 420ms ease-out calc(620ms + var(--i) * 45ms); }
+.nv-sinvidas.is-entrando .nv-sv-marcas { animation: nv-sv-aparece 300ms ease-out 1050ms both; }
+.nv-sinvidas.is-entrando .nv-sv-pila { animation: nv-sv-pila 480ms cubic-bezier(.2, .8, .3, 1) 260ms both; }
+@keyframes nv-sv-aparece { from { opacity: 0; } }
+@keyframes nv-sv-plano { from { opacity: 0; transform: translateY(30px); } }
+@keyframes nv-sv-golpe { from { opacity: 0; transform: scale(1.35); } }
+@keyframes nv-sv-piso { from { opacity: 0; transform: translateY(-16px); } }
+@keyframes nv-sv-tiembla {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-3px); }
+}
+@keyframes nv-sv-pila { from { opacity: 0; transform: translateY(240px); } }
+
+/* al abrir, y sin movimiento: sin animar */
+.nv-sinvidas.is-quieta .nv-fila,
+.nv-sinvidas.is-quieta .nv-sv-et .nv-ico,
+.nv-sinvidas.is-quieta .nv-sv-et b { transition: none; }
+#ui.acc-sin-movimiento .nv-sinvidas * { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-sinvidas * { transition: none !important; animation: none !important; }
+}
+
+/* en partida no hay texto a la vista (#44): los avisos de ui.js quedan solo para el lector de pantalla */
+#ui:has(> .nv-sinvidas) > .mo-avisos { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

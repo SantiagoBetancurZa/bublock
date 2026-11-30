@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Sección Normal: plano azul de obra y llave inglesa -->
+
+  <!-- Plano azul (hoja desplegada con esquina doblada, sin letras ni números) -->
+  <g transform="rotate(-4 126 128)">
+    <path d="M38 42 H182 L214 74 V214 H38 Z"
+          fill="#2F9BFF" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Sombra derecha/inferior del plano -->
+    <rect x="38" y="200" width="176" height="14" fill="#1A64B8"/>
+    <rect x="200" y="74" width="14" height="140" fill="#1A64B8"/>
+    <!-- Rejilla técnica de plano -->
+    <g stroke="#7FD6FF" stroke-width="2.5" stroke-opacity="0.7">
+      <line x1="56" y1="68" x2="176" y2="68"/>
+      <line x1="56" y1="100" x2="196" y2="100"/>
+      <line x1="56" y1="132" x2="196" y2="132"/>
+      <line x1="56" y1="164" x2="196" y2="164"/>
+      <line x1="88" y1="56" x2="88" y2="192"/>
+      <line x1="126" y1="56" x2="126" y2="192"/>
+      <line x1="164" y1="56" x2="164" y2="192"/>
+    </g>
+    <!-- Dibujo esquemático de bloques (sin texto) -->
+    <rect x="74" y="90" width="76" height="68" fill="none" stroke="#FFFDF6" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="74" y1="124" x2="150" y2="124" stroke="#FFFDF6" stroke-width="3"/>
+    <line x1="112" y1="90" x2="112" y2="158" stroke="#FFFDF6" stroke-width="3"/>
+    <polygon points="112,124 150,124 150,158" fill="#FFFDF6" fill-opacity="0.35"/>
+    <!-- Esquina doblada -->
+    <polygon points="182,42 182,74 214,74"
+             fill="#D4F4FF" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Llave inglesa en diagonal -->
+  <g transform="rotate(-42 142 138)">
+    <!-- Mango -->
+    <rect x="52" y="122" width="150" height="30" rx="14"
+          fill="#D8D3C8" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="72" y="128" width="96" height="8" rx="4" fill="#FFFDF6" fill-opacity="0.7"/>
+    <rect x="64" y="142" width="118" height="6" rx="3" fill="#8C877B"/>
+    <!-- Cabeza de boca abierta -->
+    <path d="M188 106 C206 98 228 104 236 122 L212 126 L212 148 L236 152 C228 170 206 176 188 168 C174 162 170 148 170 137 C170 126 174 112 188 106 Z"
+          fill="#D8D3C8" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Detalle de color azul/amarillo en el mango -->
+    <rect x="92" y="128" width="52" height="18" rx="6" fill="#FFE44D" stroke="#14162E" stroke-width="4.5"/>
+    <circle cx="70" cy="137" r="6" fill="#171A3A"/>
+  </g>
+</svg>

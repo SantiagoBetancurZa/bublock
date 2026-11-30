@@ -1,0 +1,158 @@
+/* ui/nueva/finronda.css · Headache Ball · el fin de ronda (mesa ui-nueva/finronda.html, capas 2 y 4–8 aplanadas con lo elegido:
+   4 · Horómetro de tinta, 5 · Rodillo de las unidades, 6 · Black Ops One, 7 · Curvos bajo vidrio, 8 · Limpio).
+   Escenario de 720 × 1280; todo bajo .nv-finronda. Contrato: ui/nueva/CONTRATO.md. */
+#ui .nv-finronda {
+  --c-cielo: #CEE8FC; --c-ciudad: #28274C; --c-tinta: #191C41; --c-claro: #EEF5FC; --c-amarillo: #FFD753;
+  --c-dif: #3A395F; --c-dif-txt: #585682; --c-error: #C8283E;
+  --sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --bisel-claro: inset 0 4px 0 rgba(255, 255, 255, .55), inset 0 -5px 0 rgba(25, 28, 65, .08);
+  --bisel-oscuro: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);
+  --franja: repeating-linear-gradient(-45deg, #191C41 0 10px, #FFD753 10px 20px) left bottom / 100% 14px no-repeat;
+  --t-num: "Black Ops One", "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif;
+  --t-boton: "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif;
+  pointer-events: auto; isolation: isolate; background: var(--c-cielo); color: var(--c-tinta);
+  font: 400 26px/1.15 var(--t-boton);
+}
+#ui .nv-finronda .nv-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* ── fondo: cielo y ciudad (capa 4) vestidos con el arte de la bienvenida (capa 8) ── */
+#ui .nv-finronda .fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#ui .nv-finronda .cielo { position: absolute; inset: 0; background: var(--c-cielo); }
+#ui .nv-finronda .mastil { position: absolute; left: -36px; top: 0; width: 112px; height: 760px;
+  background: url(../../assets/grua/mastil.png) 0 0 / 112px 112px repeat-y; opacity: .3; }
+#ui .nv-finronda .nube { position: absolute; opacity: .85; }
+#ui .nv-finronda .lejana { position: absolute; left: 0; width: 720px; top: 330px; height: 450px;
+  background: url(../../img/ciudad.webp) center bottom / 720px 450px no-repeat; opacity: .75; }
+#ui .nv-finronda .ciudad span { position: absolute; bottom: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-ciudad) 86%, transparent), color-mix(in srgb, var(--c-ciudad) 86%, transparent)),
+              url(../../assets/edificio/fachada.png) 0 0 / 240px 160px;
+  border-top: 8px solid color-mix(in srgb, var(--c-ciudad) 70%, #9898D8); }
+
+/* ── aire de los menús (capa 7): sol, rayos, bruma y brillo detrás; viñeta y grano encima de todo ── */
+#ui .nv-finronda .aire { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-finronda .aire.bajo { z-index: 1; }
+#ui .nv-finronda .aire.sobre { z-index: 4; }
+#ui .nv-finronda .aire > div { position: absolute; inset: 0; }
+#ui .nv-finronda .sol { background: radial-gradient(circle at 60px 30px, rgba(255,255,255,.75), rgba(255,255,255,0) 560px); opacity: .667; }
+#ui .nv-finronda .rayos { background: repeating-conic-gradient(from 95deg at 40px -80px, rgba(255,255,255,0) 0deg 5deg, rgba(255,255,255,.2) 5deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px); mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px); opacity: .667; }
+#ui .nv-finronda .bruma { background: linear-gradient(to bottom, rgba(206,232,252,0) 660px, rgba(206,232,252,.3) 705px, rgba(206,232,252,0) 800px); opacity: .667; }
+#ui .nv-finronda .brillo { background: radial-gradient(ellipse 440px 230px at 360px 1108px, rgba(255,215,83,.45), rgba(255,215,83,0) 72%); opacity: .667; }
+#ui .nv-finronda .vineta { background: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(12,14,40,0) 58%, rgba(12,14,40,.5) 100%); mix-blend-mode: multiply; opacity: .667; }
+#ui .nv-finronda .grano { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay; opacity: .14; }
+
+/* ── el horómetro: 5 rodillos de tinta con cifras blanco cielo (el de las unidades, amarillo), curvos y bajo vidrio ── */
+#ui .nv-finronda .contador { position: absolute; left: 40px; top: 80px; width: 640px; height: 200px; z-index: 2; transform-origin: 50% 50%; }
+#ui .nv-finronda .rodillo { position: absolute; top: 0; width: 120px; height: 200px; overflow: hidden; border-radius: 10px;
+  background-color: var(--c-tinta); color: var(--c-claro); box-shadow: var(--sombra-sol);
+  background-image: linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 30%, rgba(255,255,255,.07) 50%, rgba(0,0,0,0) 70%, rgba(0,0,0,.5) 100%); }
+#ui .nv-finronda .rodillo.unidades { background-color: var(--c-amarillo); color: var(--c-tinta);
+  background-image: linear-gradient(to bottom, rgba(120,60,0,.45) 0%, rgba(120,60,0,0) 30%, rgba(255,255,255,.18) 50%, rgba(120,60,0,0) 70%, rgba(120,60,0,.45) 100%); }
+#ui .nv-finronda .rodillo::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--dx); width: 640px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,.16), rgba(255,255,255,0) 22%),
+              linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.2) 24%, rgba(255,255,255,.05) 34%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,.12) 66%, rgba(255,255,255,0) 72%); }
+#ui .nv-finronda .tira { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+#ui .nv-finronda .tira span { display: grid; place-items: center; height: 200px; }
+#ui .nv-finronda .tira b { display: block; font: 400 160px/1 "Black Ops One", sans-serif; text-box: trim-both cap alphabetic; }
+
+/* ── el plano: el blueprint de la pausa con la figura del nivel, la cartela y sus puntos ── */
+#ui .nv-finronda .plano { position: absolute; left: 40px; top: 320px; width: 640px; height: 320px; z-index: 2; border-radius: 14px; overflow: hidden;
+  box-shadow: var(--sombra-sol); }
+#ui .nv-finronda .plano svg { display: block; width: 100%; height: 100%; }
+#ui .nv-finronda .plano .figura { transform-box: view-box; transform-origin: 320px 160px; }
+#ui .nv-finronda .cartela, #ui .nv-finronda .chip-puntos { position: absolute; height: 30px; padding: 0 12px; border-radius: 8px; white-space: nowrap;
+  background: var(--c-tinta); color: var(--c-claro); font: 400 18px/30px var(--t-num); text-align: center; }
+#ui .nv-finronda .cartela { left: 50px; top: 70px; min-width: 150px; text-transform: uppercase; letter-spacing: .02em; }
+#ui .nv-finronda .chip-puntos { right: 50px; top: 220px; min-width: 120px; font-size: 20px; transform-origin: 100% 50%; }
+#ui .nv-finronda .bp-atm { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-finronda .bp-luz { background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255,255,255,.18), transparent 100%); }
+#ui .nv-finronda .bp-vineta { background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, rgba(0,0,0,.12) 100%); }
+#ui .nv-finronda .bp-grano { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); opacity: .05; }
+
+/* ── iconos del juego, planos y de un color ── */
+#ui .nv-finronda .nv-ico { display: block; flex: none; fill: currentColor; overflow: visible; }
+
+/* ── bonos (tiempo y tiempo total, ayudas en negativo y fallos, que no restan; tres fichas de 200 en 40, 260 y 480) y estrellas:
+   claros con letra de tinta, bisel y sombra de sol. Sin vidas ni casco desde el 29 nov 2026 ── */
+#ui .nv-finronda .bono { position: absolute; top: 680px; width: 200px; height: 80px; z-index: 2; border-radius: 12px;
+  display: grid; place-items: center; align-content: center; text-align: center;
+  background: var(--c-claro); color: var(--c-tinta); box-shadow: var(--bisel-claro), var(--sombra-sol); }
+#ui .nv-finronda .bono .et { display: inline-flex; align-items: center; gap: 10px; }
+#ui .nv-finronda .bono b { font: 400 30px/1 var(--t-num); letter-spacing: .02em; }
+#ui .nv-finronda .bono small { display: block; font: 400 18px/1 var(--t-num); margin-top: 8px; opacity: .65; }
+#ui .nv-finronda .bono .nv-ico { width: 34px; height: 34px; }
+#ui .nv-finronda .bono .nv-ico.sep { margin-left: 8px; }
+#ui .nv-finronda .bono.tres .et { gap: 5px; }
+#ui .nv-finronda .bono.tres .nv-ico { width: 28px; height: 28px; }
+#ui .nv-finronda .bono.tres .nv-ico.sep { margin-left: 5px; }
+#ui .nv-finronda .bono.tres b { font-size: 26px; }
+#ui .nv-finronda .estrellas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#ui .nv-finronda .estrella { position: absolute; top: 800px; width: 80px; height: 80px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--c-claro); color: var(--c-tinta); box-shadow: var(--bisel-claro), var(--sombra-sol); }
+#ui .nv-finronda .estrella.ganada { background: var(--c-amarillo); }
+#ui .nv-finronda .estrella .nv-ico { width: 52px; height: 52px; }
+#ui .nv-finronda .estrella:not(.ganada) .nv-ico { opacity: .4; }
+
+/* ── el aviso del momento: línea de puntos clara sobre la ciudad, Russo One en mayúsculas ── */
+#ui .nv-finronda .aviso { position: absolute; left: 360px; top: 800px; width: 320px; height: 80px; z-index: 2; padding: 0 12px; border-radius: 12px;
+  display: grid; place-items: center; align-content: center; text-align: center; color: var(--c-claro);
+  border: 3px dashed color-mix(in srgb, var(--c-claro) 70%, transparent); }
+#ui .nv-finronda .aviso .et { font: 400 calc(24px * var(--k, 1))/1 var(--t-boton); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+#ui .nv-finronda .aviso small { display: block; font: 400 15px/1.1 var(--t-boton); letter-spacing: .01em; margin-top: 8px; }
+
+/* ── la pila de la pausa con sus dos primeros huecos: delante nítida (amarilla, con la franja de las cargas), detrás borrosa ── */
+/* seguir a la sección siguiente (29 nov 2026): arriba a la derecha, en amarillo; sale al terminar la cuenta y su barra de
+   tinta se vacía hasta que entra sola (is-quieto: se tocó la pantalla y ya no entra sola) */
+#ui .nv-finronda .sigue { position: absolute; z-index: 3; right: 40px; top: 10px; height: 60px; margin: 0; padding: 0 16px 6px 22px; border: 0;
+  display: flex; align-items: center; gap: 10px; -webkit-appearance: none; appearance: none; cursor: pointer; overflow: hidden;
+  background: #FFD753; color: #191C41; font: 400 calc(24px * var(--k, 1))/1 var(--t-boton, "Russo One", sans-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  box-shadow: inset 0 5px 0 rgba(255,255,255,.4), inset 0 -6px 0 rgba(0,0,0,.16);
+  opacity: 0; pointer-events: none; transform: translateY(-12px); transition: opacity .3s ease, transform .3s ease; -webkit-tap-highlight-color: transparent; }
+#ui .nv-finronda.is-hecho .sigue { opacity: 1; pointer-events: auto; transform: none; }
+#ui .nv-finronda .sigue svg { width: 28px; height: 28px; flex: none; }
+#ui .nv-finronda .sigue .cuenta { position: absolute; left: 0; bottom: 0; height: 7px; width: calc(var(--resta, 1) * 100%); background: #191C41; }
+#ui .nv-finronda .sigue.is-quieto .cuenta { display: none; }
+#ui .nv-finronda .sigue:is(.is-presionado, :active) { transform: translateY(3px); }
+#ui .nv-finronda .sigue:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #191C41, inset 0 0 0 7px #fff; }
+@media (hover: hover) { #ui .nv-finronda .sigue:hover { background: #FFE27A; } }
+#ui .nv-finronda .pila { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#ui .nv-finronda .fila-pila { position: absolute; display: flex; gap: 16px; pointer-events: auto;
+  transition: left .3s, top .3s, width .3s, height .3s, opacity .3s, filter .3s; }
+#ui .nv-finronda .fila-pila[data-lugar="0"] { left: 40px; top: 1048px; width: 640px; height: 120px; }
+#ui .nv-finronda .fila-pila[data-lugar="1"] { left: 88px; top: 952px; width: 544px; height: 80px; opacity: .55; filter: blur(1.5px); cursor: pointer; }
+#ui .nv-finronda .fila-pila .boton, #ui .nv-finronda .fila-pila .campo { flex: 1 1 0; min-width: 0; height: 100%; margin: 0; padding: 0 12px; border: 0; border-radius: 14px;
+  display: grid; place-items: center; align-content: center; text-align: center; cursor: pointer;
+  font-family: var(--t-boton); font-weight: 400; line-height: 1; letter-spacing: .06em; text-transform: uppercase; }
+#ui .nv-finronda .fila-pila .campo { flex: 1.6 1 0; cursor: text; text-transform: none; letter-spacing: .01em; }
+#ui .nv-finronda .fila-pila .et { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; }
+#ui .nv-finronda .fila-pila .texto { font-size: calc(1em * var(--k, 1)); white-space: nowrap; }
+#ui .nv-finronda .fila-pila small { display: block; }
+/* delante */
+#ui .nv-finronda .fila-pila[data-lugar="0"] .boton { font-size: 30px; padding-bottom: 14px; color: var(--c-tinta);
+  background: var(--franja), var(--c-amarillo); box-shadow: var(--bisel-claro), var(--sombra-sol); }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .boton small { font-size: 15px; letter-spacing: .1em; margin-top: 8px; opacity: .75; }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .nv-ico { width: 44px; height: 44px; }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .campo { font-size: 28px; color: var(--c-tinta); background: var(--c-claro);
+  box-shadow: inset 0 0 0 3px var(--c-tinta), var(--bisel-claro), var(--sombra-sol); }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .campo small { font-size: 15px; margin-top: 8px; opacity: .75; }
+/* detrás */
+#ui .nv-finronda .fila-pila[data-lugar="1"] :is(.boton, .campo) { font-size: 18px; color: var(--c-dif-txt); background: var(--c-dif); box-shadow: var(--bisel-oscuro); }
+#ui .nv-finronda .fila-pila[data-lugar="1"] small { display: none; }
+#ui .nv-finronda .fila-pila[data-lugar="1"] .nv-ico { width: 26px; height: 26px; }
+#ui .nv-finronda .fila-pila[data-lugar="1"] input { pointer-events: none; }
+/* «Tu nombre»: el campo es una ficha clara con borde de tinta; se escribe en frase */
+#ui .nv-finronda .campo input { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; border: 0; outline: 0; margin: 0; padding: 4px 0;
+  min-width: 4ch; max-width: 300px; field-sizing: content; user-select: text; -webkit-user-select: text; cursor: text; }
+#ui .nv-finronda .campo input::placeholder { color: color-mix(in srgb, var(--c-tinta) 55%, transparent); opacity: 1; }
+#ui .nv-finronda .campo input:focus-visible { outline: none; box-shadow: none; }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .campo:focus-within { outline: 4px solid var(--c-tinta); outline-offset: 3px; }
+#ui .nv-finronda .fila-pila[data-lugar="0"] .campo.is-error { box-shadow: inset 0 0 0 4px var(--c-error), var(--bisel-claro), var(--sombra-sol); }
+#ui .nv-finronda .campo.is-error small { color: var(--c-error); opacity: 1; }
+
+/* escrituras: el chino en ZCOOL QingKe HuangYou y el hindi en Rajdhani, un poco más grandes, como en las mesas */
+html[data-escritura="han"] #ui .nv-finronda .fila-pila :is(.texto, input),
+html[data-escritura="han"] #ui .nv-finronda .aviso .et { font-family: "ZCOOL QingKe HuangYou", sans-serif; letter-spacing: .04em; }
+html[data-escritura="devanagari"] #ui .nv-finronda .fila-pila :is(.texto, input, small),
+html[data-escritura="devanagari"] #ui .nv-finronda .aviso :is(.et, small) { font-family: "Rajdhani", sans-serif; font-weight: 700; letter-spacing: .01em; }

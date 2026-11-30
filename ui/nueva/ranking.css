@@ -1,0 +1,141 @@
+/* ui/nueva/ranking.css · Headache Ball · Ranking. La mesa ui-nueva/ranking.html aplanada: capa 2 (masas, «Lista») más las
+   capas 4 a 8 sin condiciones, con las elecciones del usuario: Cielo y ciudad · Podio medio · Hilo amarillo con el podio en
+   metales (1 amarillo, 2 plata, 3 bronce) · Nombres en frase · atmósfera común, solo sombra de sol, el 1 resplandece ·
+   detalle sobrio con la franja de peligro en tu fila y en el podio, bisel suave. Contrato: ui/nueva/CONTRATO.md. */
+
+#ui .nv-ranking {
+  /* capa 5 · color, sobre los grises de la 4 */
+  --c-cielo: #CEE8FC; --c-ciudad: #28274C; --c-act: #FFD753; --c-act-txt: #191C41; --c-dif: #3A395F; --c-dif-txt: #585682;
+  --c-tinta: #191C41; --c-claro: #EEF5FC; --c-nota: #3A395F; --c-tu: #FFD753;
+  --c-oro: #FFD753; --c-plata: #C4CCD8; --c-bronce: #D9955B;
+  /* capa 6 · tipografía: la pila en Russo One (chino en ZCOOL, hindi en Rajdhani); los nombres caen cada letra en su escritura */
+  --t-boton: "Russo One", sans-serif; --t-boton-peso: 400; --t-x: 1;
+  --t-num: "Black Ops One", "Russo One", sans-serif;
+  --t-nombre: "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif;
+  /* capa 7 · sombra de sol; capa 8 · franja de peligro y bisel suave */
+  --sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --franja: repeating-linear-gradient(-45deg, #191C41 0 8px, #FFD753 8px 16px) left top / 14px 100% no-repeat;
+  background: var(--c-cielo); color: var(--c-tinta);
+  font-family: var(--t-boton); font-weight: var(--t-boton-peso); font-size: 28px; line-height: 1.15;
+  pointer-events: auto; isolation: isolate;
+}
+html[data-escritura="han"] #ui .nv-ranking { --t-boton: "ZCOOL QingKe HuangYou", sans-serif; --t-x: 1.18; }
+html[data-escritura="devanagari"] #ui .nv-ranking { --t-boton: "Rajdhani", sans-serif; --t-boton-peso: 700; --t-x: 1.24; }
+
+/* ── capa 4 + 8 · el fondo de la bienvenida: cielo, mástil, nubes, ciudad lejana y fachadas con ventanas ── */
+#ui .nv-ranking .nv-rk-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#ui .nv-ranking .nv-rk-mastil { position: absolute; left: -36px; top: 0; width: 112px; height: 760px;
+  background: url(../../assets/grua/mastil.png) 0 0 / 112px 112px repeat-y; opacity: .3; }
+#ui .nv-ranking .nv-rk-nube { position: absolute; opacity: .85; }
+#ui .nv-ranking .nv-rk-lejana { position: absolute; left: 0; width: 720px; top: 330px; height: 450px;
+  background: url(../../img/ciudad.webp) center bottom / 720px 450px no-repeat; opacity: .75; }
+#ui .nv-ranking .nv-rk-ciudad span { position: absolute; bottom: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-ciudad) 86%, transparent), color-mix(in srgb, var(--c-ciudad) 86%, transparent)),
+              url(../../assets/edificio/fachada.png) 0 0 / 240px 160px;
+  border-top: 8px solid color-mix(in srgb, var(--c-ciudad) 70%, #9898D8); }
+
+/* ── capa 7 · atmósfera al 100 %: sol y rayos, bruma, brillo detrás de la pestaña nítida; viñeta y grano encima ── */
+#ui .nv-ranking .nv-rk-atm { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-ranking .nv-rk-bajo { z-index: 1; }
+#ui .nv-ranking .nv-rk-sobre { z-index: 4; }
+#ui .nv-ranking .nv-rk-sol { background: radial-gradient(circle at 60px 30px, rgba(255,255,255,.75), rgba(255,255,255,0) 560px); opacity: .667; }
+#ui .nv-ranking .nv-rk-rayos { background: repeating-conic-gradient(from 95deg at 40px -80px, rgba(255,255,255,0) 0deg 5deg, rgba(255,255,255,.2) 5deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px); mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  opacity: .667; }
+#ui .nv-ranking .nv-rk-bruma { background: linear-gradient(to bottom, rgba(206,232,252,0) 660px, rgba(206,232,252,.3) 705px, rgba(206,232,252,0) 800px); opacity: .667; }
+#ui .nv-ranking .nv-rk-brillo { background: radial-gradient(ellipse 440px 230px at 360px 1080px, rgba(255,215,83,.45), rgba(255,215,83,0) 72%); opacity: .667; }
+#ui .nv-ranking .nv-rk-vineta { background: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(12,14,40,0) 58%, rgba(12,14,40,.5) 100%);
+  mix-blend-mode: multiply; opacity: .667; }
+#ui .nv-ranking .nv-rk-grano { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay; opacity: .14; }
+
+/* ── capa 2 · masas: la pila de pestañas abajo y la tabla de la nítida encima ── */
+#ui .nv-ranking .nv-rk-masas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#ui .nv-ranking .nv-rk-pila { position: absolute; inset: 0; }
+#ui .nv-ranking .nv-rk-pestana {
+  position: absolute; display: grid; place-items: center; margin: 0; padding: 0 12px; border: 0; border-radius: 0;
+  -webkit-appearance: none; appearance: none; cursor: pointer; pointer-events: auto;
+  background: var(--c-dif); color: var(--c-dif-txt);
+  font-family: var(--t-boton); font-weight: var(--t-boton-peso); letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; text-align: center;
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22);
+  transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease, opacity .35s ease, filter .35s ease, font-size .35s ease;
+}
+#ui .nv-ranking .nv-rk-pestana.salta { transition-duration: 0s; }
+#ui .nv-ranking .nv-rk-pestana.is-activa {
+  background: repeating-linear-gradient(-45deg, #191C41 0 14px, var(--c-act) 14px 28px) left bottom / 100% 22px no-repeat, var(--c-act);
+  color: var(--c-act-txt); padding-bottom: 22px; }
+#ui .nv-ranking .nv-rk-pestana:focus-visible { outline: none;
+  box-shadow: inset 0 0 0 6px var(--c-tinta), inset 0 0 0 10px #fff, inset 0 6px 0 rgba(255,255,255,.28); }
+
+/* la tabla, en la zona de arriba (de y 100 a 680, como la rejilla de Aventura y los controles de Opciones) */
+#ui .nv-ranking .nv-rk-tabla { position: absolute; inset: 0; transition: opacity .18s ease; }
+#ui .nv-ranking .nv-rk-tabla.cambia { opacity: 0; }
+/* seis filas a la vista desde y 140; la lista se desplaza (hasta 50 marcas), sin barra */
+#ui .nv-ranking .nv-rk-lista { position: absolute; left: 0; top: 112px; width: 720px; height: 436px; margin: 0; padding: 28px 40px;
+  list-style: none; display: flex; flex-direction: column; gap: 8px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: none; pointer-events: auto; touch-action: pan-y; }
+#ui .nv-ranking .nv-rk-lista::-webkit-scrollbar { display: none; }
+#ui .nv-ranking .nv-rk-lista:focus-visible { outline: 4px solid var(--c-tinta); outline-offset: -4px; box-shadow: none; }
+
+/* filas: puesto (medalla del 1 al 3), nombre, puntos y tiempo; blanco cielo, bisel suave y sombra de sol */
+#ui .nv-ranking .nv-rk-fila { position: relative; flex: none; height: 60px; display: grid; grid-template-columns: 76px minmax(0, 1fr) 130px 96px;
+  align-items: center; justify-items: start; padding: 0 24px 0 16px; border-radius: 6px; text-align: left;
+  background: var(--c-claro); color: var(--c-tinta); font-family: var(--t-nombre); font-weight: 400;
+  --bisel: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(25,28,65,.08);
+  box-shadow: var(--bisel), var(--sombra-sol), var(--resplandor, 0 0 0 transparent); }
+/* el podio en metales, con la franja de peligro en el borde izquierdo */
+#ui .nv-ranking .nv-rk-fila.podio { --bisel: inset 0 4px 0 rgba(255,255,255,.22), inset 0 -5px 0 rgba(25,28,65,.12); }
+#ui .nv-ranking .nv-rk-fila.p1 { --c-podio: var(--c-oro); }
+#ui .nv-ranking .nv-rk-fila.p2 { --c-podio: var(--c-plata); }
+#ui .nv-ranking .nv-rk-fila.p3 { --c-podio: var(--c-bronce); }
+#ui .nv-ranking .nv-rk-fila.podio:not(.yo) { background: var(--franja), var(--c-podio); }
+/* tu fila: en tinta, con tu puesto y la marca «Tú» en el amarillo de la pestaña nítida */
+#ui .nv-ranking .nv-rk-fila.yo { background: var(--franja), var(--c-tinta); color: var(--c-claro);
+  --bisel: inset 0 4px 0 rgba(255,255,255,.10), inset 0 -5px 0 rgba(0,0,0,.28); }
+#ui .nv-ranking .nv-rk-fila.fija { position: absolute; left: 40px; top: 578px; width: 640px; height: 74px; pointer-events: auto; }
+
+#ui .nv-ranking .nv-rk-puesto { justify-self: center; font-family: var(--t-num); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+#ui .nv-ranking .nv-rk-fila.yo .nv-rk-puesto:not(.medalla) { color: var(--c-tu); }
+#ui .nv-ranking .nv-rk-medalla, #ui .nv-ranking .nv-rk-puesto.medalla { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-tinta); color: var(--c-claro); font-size: 22px; }
+#ui .nv-ranking .nv-rk-fila.yo .nv-rk-puesto.medalla { background: var(--c-tu); color: var(--c-tinta); }
+
+#ui .nv-ranking .nv-rk-nombre { display: flex; align-items: center; min-width: 0; max-width: 100%; font-size: 24px; letter-spacing: .01em; white-space: nowrap; }
+#ui .nv-ranking .nv-rk-texto { overflow: hidden; text-overflow: ellipsis; }
+#ui .nv-ranking .nv-rk-nombre[data-escritura="han"] { font-family: "ZCOOL QingKe HuangYou", sans-serif; font-size: calc(24px * 1.3); }
+#ui .nv-ranking .nv-rk-nombre[data-escritura="devanagari"] { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: calc(24px * 1.35); }
+#ui .nv-ranking .nv-rk-tu { flex: none; margin-left: 10px; padding: 2px 10px; border-radius: 14px; background: var(--c-tu); color: var(--c-tinta);
+  font-family: var(--t-boton); font-weight: var(--t-boton-peso); font-size: calc(15px * var(--t-x)); letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
+#ui .nv-ranking .nv-rk-puntos { justify-self: end; font-family: var(--t-num); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+#ui .nv-ranking .nv-rk-tiempo { justify-self: end; font-family: var(--t-num); font-weight: 400; font-size: 20px; letter-spacing: .02em; opacity: .8; }
+
+/* el 1 (si no eres tú): su amarillo resplandece y cada tanto lo recorre un brillo blanco, como el sol sobre metal */
+#ui .nv-ranking .nv-rk-fila.p1:not(.yo) { z-index: 1; overflow: hidden;
+  --resplandor: 0 0 26px 4px rgba(255, 215, 83, .6), 0 0 0 2px rgba(255, 215, 83, .45); }
+#ui .nv-ranking .nv-rk-fila.p1:not(.yo)::after { content: ""; position: absolute; top: -10px; bottom: -10px; left: 0; width: 120px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75) 50%, rgba(255,255,255,0));
+  transform: translateX(-200px) skewX(-20deg); animation: nv-rk-brillo-oro 5s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes nv-rk-brillo-oro { 0% { transform: translateX(-200px) skewX(-20deg); } 22%, 100% { transform: translateX(760px) skewX(-20deg); } }
+
+/* notas: «⋮» antes de tu fila fija y el aviso «sin conexión» (solo cuando hace falta) */
+#ui .nv-ranking .nv-rk-nota { position: absolute; left: 40px; width: 640px; text-align: center; color: var(--c-nota); pointer-events: none; }
+#ui .nv-ranking .nv-rk-salto { top: 548px; font: 600 16px/1.2 system-ui, sans-serif; }
+#ui .nv-ranking .nv-rk-sinred { top: 92px; font-family: var(--t-boton); font-weight: var(--t-boton-peso); font-size: calc(19px * var(--t-x)); line-height: 1.2; }
+
+/* sin marcas: un aviso ocupa la tabla e invita a jugar */
+#ui .nv-ranking .nv-rk-vacio { position: absolute; left: 40px; top: 200px; width: 640px; height: 320px; display: grid; place-items: center;
+  padding: 0 32px; text-align: center; border-radius: 6px; background: var(--c-claro); color: var(--c-tinta);
+  box-shadow: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(25,28,65,.08), var(--sombra-sol);
+  font-family: var(--t-boton); font-weight: var(--t-boton-peso); font-size: calc(32px * var(--t-x)); letter-spacing: .01em; line-height: 1.15; }
+#ui .nv-ranking .nv-rk-vacio small { display: block; margin-top: 10px; font-family: var(--t-nombre); font-weight: 400; font-size: calc(21px * var(--t-x)); letter-spacing: .01em; }
+html[data-escritura="han"] #ui .nv-ranking .nv-rk-vacio small { font-family: var(--t-boton); }
+html[data-escritura="devanagari"] #ui .nv-ranking .nv-rk-vacio small { font-family: var(--t-boton); font-weight: 700; }
+
+/* sin movimiento: la pila cambia de golpe y el 1 solo resplandece */
+html.acc-sin-movimiento #ui .nv-ranking :is(.nv-rk-pestana, .nv-rk-tabla) { transition: none; }
+html.acc-sin-movimiento #ui .nv-ranking .nv-rk-fila.p1::after { animation: none; display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #ui .nv-ranking .nv-rk-pestana, #ui .nv-ranking .nv-rk-tabla { transition: none; }
+  #ui .nv-ranking .nv-rk-fila.p1::after { animation: none; display: none; }
+}

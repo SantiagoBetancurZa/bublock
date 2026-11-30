@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="64" viewBox="0 0 16 64">
+  <!-- Mosaico vertical enlosable de cable trenzado de acero -->
+  <defs>
+    <clipPath id="clip-cable">
+      <rect x="0" y="0" width="16" height="64"/>
+    </clipPath>
+  </defs>
+  <!-- Fondo del cuerpo del cable -->
+  <rect x="4" y="0" width="8" height="64" fill="#8E94B8"/>
+  <!-- Luz izquierda y sombra derecha -->
+  <rect x="4" y="0" width="2.5" height="64" fill="#D5D9F0"/>
+  <rect x="9.5" y="0" width="2.5" height="64" fill="#5A6090"/>
+  <!-- Trenzado diagonal repetido exactamente cada 16 px -->
+  <g clip-path="url(#clip-cable)" stroke="#14162E" stroke-width="1.8" stroke-linecap="round">
+    <line x1="4" y1="-4" x2="12" y2="4"/>
+    <line x1="4" y1="12" x2="12" y2="20"/>
+    <line x1="4" y1="28" x2="12" y2="36"/>
+    <line x1="4" y1="44" x2="12" y2="52"/>
+    <line x1="4" y1="60" x2="12" y2="68"/>
+  </g>
+  <!-- Contornos exteriores de tinta -->
+  <line x1="3.2" y1="0" x2="3.2" y2="64" stroke="#14162E" stroke-width="2.4"/>
+  <line x1="12.8" y1="0" x2="12.8" y2="64" stroke="#14162E" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,150 @@
+/* ui/nueva/subida.css · Headache Ball · la subida al ranking. La mesa ui-nueva/subida.html aplanada: capa 2 (masas y
+   coreografía) más las capas 4 a 8 sin condiciones, con las elecciones del usuario: 4 · A Tinta desde el principio ·
+   5 · B Destello amarillo · 6 · C Placa (Black Ops One antes del choque, Russo One en la fila) · 7 · C Luz y estelas ·
+   8 · C Carga de la grúa (franja en los dos extremos; al chocar, solo la izquierda). Las filas, la pila y tu fila son las del
+   ranking, que llega al final. Contrato: ui/nueva/CONTRATO.md. */
+
+#ui .nv-subida {
+  /* capa 5 · «Día del juego» */
+  --c-cielo: #CEE8FC; --c-ciudad: #28274C; --c-tinta: #191C41; --c-claro: #EEF5FC; --c-amarillo: #FFD753;
+  --c-dif: #3A395F; --c-dif-txt: #585682; --c-oro: #FFD753; --c-plata: #C4CCD8; --c-bronce: #D9955B;
+  /* capa 6 · la pareja del juego */
+  --t-boton: "Russo One", sans-serif; --t-num: "Black Ops One", "Russo One", sans-serif;
+  --t-nombre: "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif; --t-x: 1;
+  /* capa 7 · sombra de sol; capa 8 · franjas de peligro y biseles */
+  --sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --franja: repeating-linear-gradient(-45deg, #191C41 0 8px, #FFD753 8px 16px) left top / 14px 100% no-repeat;
+  --franja-der: repeating-linear-gradient(-45deg, #191C41 0 8px, #FFD753 8px 16px) right top / 14px 100% no-repeat;
+  --bisel: inset 0 4px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(25,28,65,.08);
+  --bisel-yo: inset 0 4px 0 rgba(255,255,255,.10), inset 0 -5px 0 rgba(0,0,0,.28);
+  pointer-events: auto; isolation: isolate; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  background: var(--c-cielo); color: var(--c-tinta); font-family: var(--t-nombre); font-weight: 400;
+}
+html[data-escritura="han"] #ui .nv-subida { --t-boton: "ZCOOL QingKe HuangYou", sans-serif; --t-x: 1.18; }
+html[data-escritura="devanagari"] #ui .nv-subida { --t-boton: "Rajdhani", sans-serif; --t-x: 1.24; }
+#ui .nv-subida .nv-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* ── capa 4 + 8 · cielo y ciudad con el arte de la bienvenida; la ciudad, la bruma y la lejana empiezan bajas y suben con la pila ── */
+#ui .nv-subida .fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#ui .nv-subida .cielo { position: absolute; inset: 0; background: var(--c-cielo); }
+#ui .nv-subida .mastil { position: absolute; left: -36px; top: 0; width: 112px; height: 760px;
+  background: url(../../assets/grua/mastil.png) 0 0 / 112px 112px repeat-y; opacity: .3; }
+#ui .nv-subida .nube { position: absolute; opacity: .85; }
+#ui .nv-subida .lejana { position: absolute; left: 0; width: 720px; top: 330px; height: 450px; transform: translateY(220px);
+  background: url(../../img/ciudad.webp) center bottom / 720px 450px no-repeat; opacity: .75; }
+#ui .nv-subida .ciudad { position: absolute; inset: 0; transform: translateY(220px); }
+#ui .nv-subida .ciudad span { position: absolute; bottom: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-ciudad) 86%, transparent), color-mix(in srgb, var(--c-ciudad) 86%, transparent)),
+              url(../../assets/edificio/fachada.png) 0 0 / 240px 160px;
+  border-top: 8px solid color-mix(in srgb, var(--c-ciudad) 70%, #9898D8); }
+
+/* ── capa 7 · el aire de los menús; la luz del choque baña cielo y ciudad un instante ── */
+#ui .nv-subida .aire { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-subida .aire.bajo { z-index: 1; }
+#ui .nv-subida .aire.sobre { z-index: 4; }
+#ui .nv-subida .aire > div { position: absolute; inset: 0; }
+#ui .nv-subida .sol { background: radial-gradient(circle at 60px 30px, rgba(255,255,255,.75), rgba(255,255,255,0) 560px); opacity: .667; }
+#ui .nv-subida .rayos { background: repeating-conic-gradient(from 95deg at 40px -80px, rgba(255,255,255,0) 0deg 5deg, rgba(255,255,255,.2) 5deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px); mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  opacity: .667; }
+#ui .nv-subida .bruma { background: linear-gradient(to bottom, rgba(206,232,252,0) 660px, rgba(206,232,252,.3) 705px, rgba(206,232,252,0) 800px);
+  opacity: .667; transform: translateY(220px); }
+#ui .nv-subida .brillo { background: radial-gradient(ellipse 440px 230px at 360px 1080px, rgba(255,215,83,.45), rgba(255,215,83,0) 72%); opacity: 0; }
+#ui .nv-subida .luz-choque { background: radial-gradient(ellipse 620px 520px at 360px 615px, rgba(255,215,83,.7), rgba(255,215,83,.25) 45%, rgba(255,215,83,0) 75%);
+  mix-blend-mode: screen; opacity: 0; }
+#ui .nv-subida .vineta { background: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(12,14,40,0) 58%, rgba(12,14,40,.5) 100%); mix-blend-mode: multiply; opacity: .667; }
+#ui .nv-subida .grano { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay; opacity: .14; }
+
+/* ── capa 2 · la escena: la sacudida y el empujón de cámara la mueven entera desde el sitio del choque ── */
+#ui .nv-subida .escena { position: absolute; inset: 0; z-index: 2; transform-origin: 360px 615px; pointer-events: none; }
+#ui .nv-subida .escena > * { position: absolute; }
+
+/* filas del ranking: blanco cielo, bisel suave y sombra de sol; el podio en metales con la franja de peligro a la izquierda */
+#ui .nv-subida .fila { display: grid; grid-template-columns: 76px minmax(0, 1fr) 130px 96px; align-items: center; justify-items: start;
+  padding: 0 24px 0 16px; border-radius: 6px; text-align: left; opacity: 0;
+  background: var(--c-claro); color: var(--c-tinta); font: 400 22px/1.15 var(--t-nombre);
+  box-shadow: var(--bisel), var(--sombra-sol), var(--resplandor, 0 0 0 transparent); }
+#ui .nv-subida .fila.podio { background: var(--franja), var(--c-podio); --bisel: inset 0 4px 0 rgba(255,255,255,.22), inset 0 -5px 0 rgba(25,28,65,.12); }
+#ui .nv-subida .fila.p1 { --c-podio: var(--c-oro); }
+#ui .nv-subida .fila.p2 { --c-podio: var(--c-plata); }
+#ui .nv-subida .fila.p3 { --c-podio: var(--c-bronce); }
+#ui .nv-subida .fila .puesto { justify-self: center; font: 400 26px/1 var(--t-num); letter-spacing: .02em; }
+#ui .nv-subida .fila .puesto.medalla { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-tinta); color: var(--c-claro); font-size: 22px; }
+#ui .nv-subida .fila .nombre { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 24px; letter-spacing: .01em; }
+#ui .nv-subida .fila .nombre:lang(zh) { font-family: "ZCOOL QingKe HuangYou", sans-serif; font-size: 31px; }
+#ui .nv-subida .fila .nombre:lang(hi) { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 32px; }
+#ui .nv-subida .fila .puntos { justify-self: end; font: 400 26px/1 var(--t-num); letter-spacing: .02em; }
+#ui .nv-subida .fila .tiempo { justify-self: end; font: 400 20px/1 var(--t-num); letter-spacing: .02em; opacity: .8; }
+/* el oro resplandece y cada tanto lo cruza un brillo blanco */
+#ui .nv-subida .fila.p1 { overflow: hidden; --resplandor: 0 0 26px 4px rgba(255, 215, 83, .6), 0 0 0 2px rgba(255, 215, 83, .45); }
+#ui .nv-subida .fila.p1::after { content: ""; position: absolute; top: -10px; bottom: -10px; left: 0; width: 120px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75) 50%, rgba(255,255,255,0));
+  transform: translateX(-200px) skewX(-20deg); animation: nv-sb-brillo-oro 5s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes nv-sb-brillo-oro { 0% { transform: translateX(-200px) skewX(-20deg); } 22%, 100% { transform: translateX(760px) skewX(-20deg); } }
+
+/* «⋮»: la distancia entre las seis y tu fila, si quedas fuera */
+#ui .nv-subida .tres { left: 40px; width: 640px; top: 542px; text-align: center; font: 700 34px/1 system-ui, sans-serif; color: var(--c-dif); opacity: 0; }
+
+/* la pila de pestañas del ranking (la de la pantalla que sigue): la de tu sección nítida en amarillo, con franja al pie */
+#ui .nv-subida .grupo { display: grid; place-items: center; padding: 0 12px; opacity: 0;
+  background: var(--c-dif); color: var(--c-dif-txt); font-family: var(--t-boton); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; text-align: center;
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22); }
+#ui .nv-subida .grupo.activa { background: repeating-linear-gradient(-45deg, #191C41 0 14px, var(--c-amarillo) 14px 28px) left bottom / 100% 22px no-repeat, var(--c-amarillo);
+  color: var(--c-tinta); padding-bottom: 22px; }
+html[data-escritura="devanagari"] #ui .nv-subida .grupo { font-weight: 700; }
+
+/* estelas: de velocidad tras el nombre y el contador al lanzarse; amarilla bajo tu fila mientras sube */
+#ui .nv-subida .estela { pointer-events: none; }
+#ui .nv-subida .estela.vel { background: repeating-linear-gradient(90deg, rgba(25,28,65,0) 0 22px, rgba(25,28,65,.32) 22px 26px);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+#ui .nv-subida .estela.vel.arriba { --fade: linear-gradient(to top, #000, transparent); }
+#ui .nv-subida .estela.vel.abajo { --fade: linear-gradient(to bottom, #000, transparent); }
+#ui .nv-subida .estela.fila-luz { background: linear-gradient(to bottom, rgba(255,215,83,.55), rgba(255,215,83,0)); }
+
+/* tu barra: nace como la placa del nombre (una carga de la grúa, en tinta, franja en los dos extremos) y termina en tu fila */
+#ui .nv-subida .barra { display: block; overflow: visible; border-radius: 6px; opacity: 0;
+  background: var(--franja), var(--franja-der), var(--c-tinta); color: var(--c-claro);
+  box-shadow: var(--bisel-yo), var(--sombra-sol); }
+#ui .nv-subida .barra.en-fila { background: var(--franja), var(--c-tinta); }
+#ui .nv-subida .barra > span { position: absolute; top: 50%; white-space: nowrap; }
+#ui .nv-subida .b-nombre { font-family: var(--t-nombre); font-weight: 400; letter-spacing: .01em; transform: translate(-50%, -50%); left: 50%; }
+#ui .nv-subida .barra:not(.en-fila) .b-nombre { font-family: "Black Ops One", "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif; letter-spacing: .03em; }
+#ui .nv-subida .b-nombre:lang(zh) { font-family: "ZCOOL QingKe HuangYou", sans-serif; }
+#ui .nv-subida .b-nombre:lang(hi) { font-family: "Rajdhani", sans-serif; font-weight: 700; }
+#ui .nv-subida .b-puesto { left: 16px; width: 76px; display: grid; place-items: center; transform: translateY(-50%);
+  font: 400 26px/1 var(--t-num); letter-spacing: .02em; color: var(--c-amarillo); }
+#ui .nv-subida .b-puesto.medalla { left: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--c-amarillo); color: var(--c-tinta); font-size: 22px; }
+#ui .nv-subida .b-puntos { right: 120px; font: 400 26px/1 var(--t-num); letter-spacing: .02em; white-space: pre; transform-origin: 100% 50%; }
+#ui .nv-subida .b-puntos span { display: inline-block; }
+#ui .nv-subida .b-tiempo { right: 24px; transform: translateY(-50%); font: 400 20px/1 var(--t-num); letter-spacing: .02em; }
+#ui .nv-subida .tu { display: none; margin-left: 10px; padding: 5px 10px 4px; border-radius: 14px; vertical-align: 3px;
+  background: var(--c-amarillo); color: var(--c-tinta); font: 400 calc(15px * var(--t-x))/1 var(--t-boton); letter-spacing: .06em; text-transform: uppercase; }
+
+/* el horómetro del fin de ronda: 5 rodillos de tinta (el de las unidades, amarillo), curvos y bajo vidrio */
+#ui .nv-subida .contador { left: 0; top: 0; width: 640px; height: 200px; transform-origin: 0 0; opacity: 0; }
+#ui .nv-subida .rodillo { position: absolute; top: 0; width: 120px; height: 200px; overflow: hidden; border-radius: 10px;
+  background-color: var(--c-tinta); color: var(--c-claro); box-shadow: var(--sombra-sol);
+  background-image: linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 30%, rgba(255,255,255,.07) 50%, rgba(0,0,0,0) 70%, rgba(0,0,0,.5) 100%); }
+#ui .nv-subida .rodillo.unidades { background-color: var(--c-amarillo); color: var(--c-tinta);
+  background-image: linear-gradient(to bottom, rgba(120,60,0,.45) 0%, rgba(120,60,0,0) 30%, rgba(255,255,255,.18) 50%, rgba(120,60,0,0) 70%, rgba(120,60,0,.45) 100%); }
+#ui .nv-subida .rodillo::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--dx); width: 640px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,.16), rgba(255,255,255,0) 22%),
+              linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.2) 24%, rgba(255,255,255,.05) 34%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,.12) 66%, rgba(255,255,255,0) 72%); }
+#ui .nv-subida .tira { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+#ui .nv-subida .tira span { display: grid; place-items: center; height: 200px; }
+#ui .nv-subida .tira b { display: block; font: 400 160px/1 "Black Ops One", sans-serif; text-box: trim-both cap alphabetic; }
+
+/* el choque (B · Destello amarillo): destello amarillo, ondas blanco cielo y esquirlas en tinta */
+#ui .nv-subida .destello { display: none; border-radius: 999px; background: rgba(255, 215, 83, .95);
+  box-shadow: 0 0 0 3px rgba(255, 215, 83, .6), 0 0 80px 28px rgba(255, 215, 83, .8); }
+#ui .nv-subida .onda { display: none; border: 4px solid rgba(238, 245, 252, .9); }
+#ui .nv-subida .chispa { display: none; border-radius: 2px; background: var(--c-tinta); }
+
+/* sin movimiento: directo al cuadro final, con un fundido (y el oro solo resplandece) */
+#ui .nv-subida.quieta .escena { animation: nv-sb-fundido .35s ease-out both; }
+@keyframes nv-sb-fundido { from { opacity: 0; } to { opacity: 1; } }
+#ui.acc-sin-movimiento .nv-subida .fila.p1::after { animation: none; display: none; }
+@media (prefers-reduced-motion: reduce) { #ui .nv-subida .fila.p1::after { animation: none; display: none; } }

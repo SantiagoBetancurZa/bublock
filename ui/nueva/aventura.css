@@ -1,0 +1,136 @@
+/* ui/nueva/aventura.css · Headache Ball · Aventura: secciones y niveles en una pantalla (contrato en ui/nueva/CONTRATO.md).
+   La mesa ui-nueva/aventura.html aplanada: capa 2 (opción A «Pila», sin cabecera), 4 («cielo y ciudad», como la bienvenida:
+   la rejilla sobre el cielo y la pila sobre la ciudad), 5 («Día del juego» con «hilo amarillo»: el amarillo de la sección nítida
+   vuelve en el número del nivel que sigue), 6 (secciones en Russo One como los botones de la bienvenida; números de nivel de
+   plantilla en Black Ops One), 7 (la atmósfera de la bienvenida al 100 % y un resplandor amarillo en el nivel que sigue) y 8
+   (fondo de la bienvenida; niveles como bloques del juego, cerrados como planos punteados; bisel y franja de peligro en la
+   sección nítida). Orden de pintado: fondo 0 · atmósfera de abajo 1 · masas 2 · atmósfera de encima 4. */
+
+#ui .nv-aventura {
+  --c-cielo: #CEE8FC; --c-ciudad: #28274C; --c-tinta: #191C41;
+  --c-act: #FFD753; --c-act-txt: #191C41; --c-dif: #3A395F; --c-dif-txt: #585682;
+  --c-act-cerrada: #7F8AB8; --c-act-cerrada-txt: #45446C;
+  --c-sigue: #191C41; --c-sigue-txt: #FFD753; --c-ganado: #8E9AD6; --c-ganado-txt: #191C41; --c-cerrado: #BFD9EF; --c-cerrado-txt: #98ADC6;
+  background: var(--c-cielo);
+  color: var(--c-tinta);
+  pointer-events: auto;
+  isolation: isolate;
+}
+#ui .nv-aventura .nv-av-capa { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-aventura .nv-av-fondo { z-index: 0; }
+#ui .nv-aventura .nv-av-bajo { z-index: 1; }
+#ui .nv-aventura .nv-av-masas { z-index: 2; }
+#ui .nv-aventura .nv-av-sobre { z-index: 4; }
+
+/* ── fondo: el de la bienvenida a la misma altura (cielo, mástil, nubes, ciudad lejana y fachadas con ventanas) ── */
+#ui .nv-aventura .nv-av-mastil { position: absolute; left: -36px; top: 0; width: 112px; height: 760px;
+  background: url(../../assets/grua/mastil.png) 0 0 / 112px 112px repeat-y; opacity: .3; }
+#ui .nv-aventura .nv-av-nube { position: absolute; display: block; opacity: .85; }
+#ui .nv-aventura .nv-av-lejana { position: absolute; left: 0; width: 720px; top: 330px; height: 450px;
+  background: url(../../img/ciudad.webp) center bottom / 720px 450px no-repeat; opacity: .75; }
+#ui .nv-aventura .nv-av-ciudad span { position: absolute; bottom: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-ciudad) 86%, transparent), color-mix(in srgb, var(--c-ciudad) 86%, transparent)),
+              url(../../assets/edificio/fachada.png) 0 0 / 240px 160px;
+  border-top: 8px solid color-mix(in srgb, var(--c-ciudad) 70%, #9898D8); }
+
+/* ── atmósfera: la de la bienvenida, para que al pasar de una pantalla a otra el aire no cambie ── */
+#ui .nv-aventura .nv-av-atm { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-aventura .nv-av-sol { background: radial-gradient(circle at 60px 30px, rgba(255,255,255,.75), rgba(255,255,255,0) 560px); opacity: .667; }
+#ui .nv-aventura .nv-av-rayos {
+  background: repeating-conic-gradient(from 95deg at 40px -80px, rgba(255,255,255,0) 0deg 5deg, rgba(255,255,255,.2) 5deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  opacity: .667; }
+#ui .nv-aventura .nv-av-bruma { background: linear-gradient(to bottom, rgba(206,232,252,0) 660px, rgba(206,232,252,.3) 705px, rgba(206,232,252,0) 800px); opacity: .667; }
+/* brillo cálido detrás de la sección nítida */
+#ui .nv-aventura .nv-av-brillo { background: radial-gradient(ellipse 440px 230px at 360px 1080px, rgba(255,215,83,.45), rgba(255,215,83,0) 72%); opacity: .667; }
+#ui .nv-aventura .nv-av-vineta { background: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(12,14,40,0) 58%, rgba(12,14,40,.5) 100%);
+  mix-blend-mode: multiply; opacity: .667; }
+#ui .nv-aventura .nv-av-grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay; opacity: .14; }
+
+/* ── las secciones: el menú en pila de la bienvenida, con las mismas esquinas cortadas. Puesto, tamaño, opacidad y
+   desenfoque los pone el módulo. ── */
+#ui .nv-aventura .nv-av-seccion {
+  position: absolute; margin: 0; padding: 0; border: 0; border-radius: 0; appearance: none; -webkit-appearance: none;
+  display: grid; place-items: center; text-align: center; cursor: pointer; pointer-events: auto;
+  font-family: "Russo One", sans-serif; font-weight: 400; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--c-dif); color: var(--c-dif-txt);
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22);
+  transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease, opacity .35s ease, filter .35s ease, font-size .35s ease;
+}
+#ui .nv-aventura .nv-av-texto { white-space: nowrap; }
+#ui .nv-aventura .nv-av-seccion.is-activa { background: var(--c-act); color: var(--c-act-txt); }
+/* la nítida cerrada: apagada, sin franja */
+#ui .nv-aventura .nv-av-seccion.is-activa.is-cerrada { background: var(--c-act-cerrada); color: var(--c-act-cerrada-txt); cursor: default; }
+/* la nítida abierta lleva la franja de peligro de las cargas */
+#ui .nv-aventura .nv-av-seccion.is-activa:not(.is-cerrada) {
+  background: repeating-linear-gradient(-45deg, #191C41 0 14px, var(--c-act) 14px 28px) left bottom / 100% 22px no-repeat, var(--c-act);
+  padding-bottom: 22px;
+}
+#ui .nv-aventura .nv-av-seccion.salta,
+#ui .nv-aventura.is-quieto .nv-av-seccion { transition-duration: 0s; }
+#ui .nv-aventura .nv-av-candado { width: .8em; height: .8em; margin-left: .3em; vertical-align: -.06em; }
+/* foco de teclado: las esquinas cortadas recortan el anillo del kit, así que va por dentro */
+#ui .nv-aventura .nv-av-seccion:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 11px var(--c-tinta), inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22);
+}
+
+/* la sección recién abierta: se enciende un momento y echa chispas (2,5 s) */
+#ui .nv-aventura .nv-av-seccion.is-recien { animation: nv-av-recien 2.5s ease-out 1; }
+@keyframes nv-av-recien { 0%, 30% { background-color: #fff6cf; } 100% { background-color: var(--c-dif); } }
+#ui .nv-aventura .nv-av-chispas { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-aventura .nv-av-chispa {
+  position: absolute; width: 18px; height: 18px; background: var(--c-act); opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: nv-av-chispa 900ms cubic-bezier(.2,.9,.3,1) infinite;
+}
+#ui .nv-aventura .nv-av-chispa:nth-child(1) { left: 12%; top: 14%; animation-delay: 0ms; }
+#ui .nv-aventura .nv-av-chispa:nth-child(2) { right: 12%; top: 18%; animation-delay: 180ms; }
+#ui .nv-aventura .nv-av-chispa:nth-child(3) { left: 24%; bottom: 16%; animation-delay: 360ms; }
+#ui .nv-aventura .nv-av-chispa:nth-child(4) { right: 22%; bottom: 14%; animation-delay: 540ms; }
+@keyframes nv-av-chispa { 0% { opacity: 0; transform: scale(.2) rotate(0deg); } 30% { opacity: 1; transform: scale(1.2) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+#ui .nv-aventura.is-quieto .nv-av-seccion.is-recien,
+#ui .nv-aventura.is-quieto .nv-av-chispa { animation: none; }
+#ui .nv-aventura.is-quieto .nv-av-chispa { opacity: 1; }
+
+/* ── los niveles de la sección nítida (cambian con un fundido al girar la pila) ── */
+#ui .nv-aventura .nv-av-niveles { position: absolute; inset: 0; pointer-events: none; transition: opacity .18s ease; }
+#ui .nv-aventura .nv-av-niveles.cambia { opacity: 0; }
+#ui .nv-aventura.is-quieto .nv-av-niveles { transition: none; }
+#ui .nv-aventura .nv-av-nivel {
+  position: absolute; width: 145px; height: 130px; margin: 0; padding: 0; appearance: none; -webkit-appearance: none;
+  display: grid; place-items: center; text-align: center; cursor: pointer; pointer-events: auto;
+  /* capa 6: números de plantilla, la letra del título, como números pintados en los bloques */
+  font-family: "Black Ops One", sans-serif; font-weight: 400; font-size: 50px; line-height: 1; letter-spacing: .02em;
+  border: 0; border-radius: 6px;
+}
+#ui .nv-aventura .nv-av-nivel small { display: block; font: 400 20px/1 system-ui, sans-serif; letter-spacing: .12em; margin-top: 10px; }
+/* ganados: bloques del juego en el lila del edificio, con su contorno de tinta y su bisel */
+#ui .nv-aventura .nv-av-nivel.is-ganado,
+#ui .nv-aventura .nv-av-nivel.is-actual { border: 4px solid #14162E; border-radius: 4px; }
+#ui .nv-aventura .nv-av-nivel.is-ganado { background: var(--c-ganado); color: var(--c-ganado-txt);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.32), inset 0 -8px 0 rgba(20,22,46,.22); }
+/* el que sigue: en tinta con el número amarillo (el hilo de la sección nítida), más grande, con bisel y resplandor cálido
+   por encima de sus vecinos */
+#ui .nv-aventura .nv-av-nivel.is-actual { z-index: 1; font-size: 64px; background: var(--c-sigue); color: var(--c-sigue-txt);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.14), inset 0 -8px 0 rgba(0,0,0,.35), 0 0 34px 6px rgba(255,215,83,.55), 0 0 0 3px rgba(255,215,83,.35); }
+/* el paso antes de un nivel (ui.js, pasarPorAventura, 29 nov 2026): el que viene titila hasta que se entra solo */
+#ui .nv-aventura .nv-av-nivel.is-titila { animation: nv-av-titila 300ms ease-in-out infinite alternate; }
+@keyframes nv-av-titila {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(1.1); filter: brightness(1.45);
+    box-shadow: inset 0 6px 0 rgba(255,255,255,.14), inset 0 -8px 0 rgba(0,0,0,.35), 0 0 54px 16px rgba(255,215,83,.85), 0 0 0 6px rgba(255,215,83,.7); }
+}
+#ui.acc-sin-movimiento .nv-aventura .nv-av-nivel.is-titila { animation: none; }
+@media (prefers-reduced-motion: reduce) { #ui .nv-aventura .nv-av-nivel.is-titila { animation: none; } }
+/* cerrados: solo el plano en línea de puntos (bloques por levantar) */
+#ui .nv-aventura .nv-av-nivel.is-cerrado { cursor: default; color: var(--c-cerrado-txt);
+  border: 3px dashed var(--c-cerrado-txt); border-radius: 4px; background: color-mix(in srgb, var(--c-cerrado) 55%, transparent); }
+
+/* cada idioma en su escritura, como en las mesas: chino en ZCOOL QingKe HuangYou, hindi en Rajdhani (Russo no las tiene) */
+html[data-escritura="han"] #ui .nv-aventura .nv-av-seccion { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; letter-spacing: .12em; }
+html[data-escritura="devanagari"] #ui .nv-aventura .nv-av-seccion { font-family: "Rajdhani", "Baloo 2", sans-serif; font-weight: 700; letter-spacing: .02em; }

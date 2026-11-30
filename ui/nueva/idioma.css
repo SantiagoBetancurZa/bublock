@@ -1,0 +1,36 @@
+/* ui/nueva/idioma.css · Headache Ball · la pregunta del idioma de la primera vez (capa «idioma», ui/nueva/idioma.js): un velo de
+   tinta sobre la bienvenida, el globo arriba y seis tarjetas claras con su bandera y el nombre del idioma en su lengua. */
+#ui .nv-idioma { z-index: 7; pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#ui .nv-idioma .nv-id-velo { position: absolute; inset: 0; background: rgba(25, 28, 65, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: nv-id-entra .25s ease-out both; }
+#ui .nv-idioma .nv-id-titulo { position: absolute; left: 0; top: 96px; width: 720px; height: 160px; display: grid; place-items: center; color: #FFD753;
+  animation: nv-id-baja .35s cubic-bezier(.2, .8, .3, 1) both; }
+#ui .nv-idioma .nv-id-globo { width: 132px; height: 132px; display: block; }
+
+#ui .nv-idioma .nv-id-tarjeta {
+  position: absolute; width: 300px; height: 260px; margin: 0; padding: 26px 16px 18px; border: 4px solid #14162E; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: #EEF5FC; color: #191C41;
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .7), inset 0 -8px 0 rgba(25, 28, 65, .12), 4px 8px 0 rgba(0, 0, 0, .18);
+  transition: transform 90ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  animation: nv-id-sube .35s cubic-bezier(.2, .8, .3, 1) both;
+}
+#ui .nv-idioma .nv-id-tarjeta:nth-of-type(n + 3) { animation-delay: .05s; }
+#ui .nv-idioma .nv-id-tarjeta:nth-of-type(n + 5) { animation-delay: .1s; }
+#ui .nv-idioma .nv-id-bandera { width: 210px; height: 140px; flex: none; display: block; border-radius: 6px; border: 3px solid #14162E; box-shadow: 3px 5px 0 rgba(25, 28, 65, .18); }
+#ui .nv-idioma .nv-id-nombre { font: 400 34px/1.1 "Russo One", sans-serif; letter-spacing: .02em; white-space: nowrap; }
+#ui .nv-idioma .nv-id-tarjeta[data-escritura="han"] .nv-id-nombre { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 38px; }
+#ui .nv-idioma .nv-id-tarjeta[data-escritura="devanagari"] .nv-id-nombre { font-family: "Rajdhani", "Baloo 2", "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 38px; }
+/* el idioma detectado: la franja de obra al pie y el cerco amarillo */
+#ui .nv-idioma .nv-id-tarjeta.is-on { background: repeating-linear-gradient(-45deg, #191C41 0 12px, #FFD753 12px 24px) left bottom / 100% 14px no-repeat, #FFF6CF;
+  padding-bottom: 28px; box-shadow: inset 0 6px 0 rgba(255, 255, 255, .7), 0 0 0 5px #FFD753, 0 0 34px rgba(255, 215, 83, .55); }
+@media (hover: hover) { #ui .nv-idioma .nv-id-tarjeta:hover { background-color: #FFFFFF; transform: translateY(-4px); } }
+#ui .nv-idioma .nv-id-tarjeta:is(.is-presionado, :active) { transform: translateY(4px); box-shadow: inset 0 6px 0 rgba(255, 255, 255, .7), inset 0 -4px 0 rgba(25, 28, 65, .12); }
+#ui .nv-idioma .nv-id-tarjeta:focus-visible { outline: none; box-shadow: inset 0 0 0 5px #191C41, 0 0 0 5px #FFFFFF, 0 0 0 10px #FFD753; }
+
+@keyframes nv-id-entra { from { opacity: 0; } }
+@keyframes nv-id-baja { from { opacity: 0; transform: translateY(-24px); } }
+@keyframes nv-id-sube { from { opacity: 0; transform: translateY(36px); } }
+#ui.acc-sin-movimiento .nv-idioma * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #ui .nv-idioma * { animation: none !important; transition: none !important; } }

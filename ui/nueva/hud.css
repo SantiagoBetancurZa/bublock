@@ -1,0 +1,183 @@
+/* ui/nueva/hud.css · Headache Ball · el HUD de la partida (mesa ui-nueva/hud.html, aplanada: capa 2 más las capas 4 a 8 con
+   las opciones elegidas). Todo bajo .nv-hud; las medidas son las de la mesa, en el escenario de 720 × 1280. */
+
+.nv-hud {
+  --nv-h-caja: #191C41;                     /* capa 5 · C «Hilo amarillo»: la tinta de las cápsulas */
+  --nv-h-caja-q: rgba(25, 28, 65, .55);     /* lo quieto (nivel, pausa, mirar, la mano), a media luz */
+  --nv-h-txt: #EEF5FC;                      /* letra blanco cielo */
+  --nv-h-vida: #FFD753;                     /* las vidas, en el amarillo de lo tuyo */
+  --nv-h-perdida: #585682;                  /* sin vidas: el lila apagado de la pila */
+  --nv-sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);   /* capa 7 · A «Solo sombra» */
+  --nv-bisel: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);    /* capa 8 · el bisel del ranking */
+  pointer-events: none; /* los toques llegan al lienzo: solo la pausa y mirar los cogen */
+}
+
+/* ── las cápsulas (capa 4 · B «Cápsulas de tinta») ── */
+.nv-hud .nv-pieza {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 0;
+  border-radius: 14px;
+  margin: 0;
+  padding: 0;
+  background: var(--nv-h-caja);
+  color: var(--nv-h-txt);
+  font: 800 26px/1.15 system-ui, sans-serif;
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+  transition: opacity 200ms ease-out;
+}
+.nv-hud .nv-quieto { background: var(--nv-h-caja-q); }
+.nv-hud .nv-ico { display: block; flex: none; color: inherit; }
+
+/* la banda bajo la raya del plazo: nivel, tiempo y puntos (sin vidas desde el 29 nov 2026: la banda se cierra a la izquierda) */
+.nv-hud .nv-hud-banda {
+  position: absolute;
+  z-index: 3; /* con la pausa abierta queda encima de su velo: ahí se ve lo que cuestan las ayudas */
+  left: calc(40px + var(--mo-seg-izq, 0px));
+  top: calc(88px + var(--mo-seg-arr, 0px));
+  height: 72px;
+  display: flex;
+  gap: 22px;
+}
+.nv-hud .nv-hud-banda > .nv-pieza { flex: none; height: 72px; }
+.nv-hud .nv-nivel { width: 90px; }
+.nv-hud .nv-crono { width: 100px; }
+.nv-hud .nv-puntos { width: 140px; }
+
+/* capa 6 · B «Por jerarquía»: solo cifras, en Black Ops One; lo que corre a 28 px y el nivel (de lo quieto) a 24 px con el
+   «/10» chico y a media luz; cada cifra del tiempo y de los puntos en su celda fija */
+.nv-hud :is(.nv-nivel, .nv-crono, .nv-puntos) {
+  font-family: "Black Ops One", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.nv-hud :is(.nv-crono, .nv-puntos) { font-size: 28px; }
+.nv-hud .nv-nivel { font-size: 24px; }
+.nv-hud .nv-nivel .nv-de { font-size: .62em; opacity: .6; }
+.nv-hud .nv-cifra { display: inline-block; width: .74em; text-align: center; }
+
+/* la pausa, al final de la banda, en su esquina */
+.nv-hud .nv-boton-pausa {
+  position: absolute;
+  z-index: 3;
+  right: calc(40px + var(--mo-seg-der, 0px));
+  top: calc(88px + var(--mo-seg-arr, 0px));
+  width: 72px;
+  height: 72px;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.nv-hud .nv-boton-pausa .nv-ico { width: 38px; height: 38px; }
+/* reiniciar (29 nov 2026), a la izquierda de la pausa, a 22 px como la banda; al tocarlo, ui.js pregunta antes */
+.nv-hud .nv-boton-reiniciar {
+  position: absolute;
+  z-index: 3;
+  right: calc(134px + var(--mo-seg-der, 0px));
+  top: calc(88px + var(--mo-seg-arr, 0px));
+  width: 72px;
+  height: 72px;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.nv-hud .nv-boton-reiniciar .nv-ico { width: 40px; height: 40px; }
+
+/* antes del primer toque: mirar arriba y abajo, a la derecha, justo encima del arco del pulgar */
+.nv-hud .nv-mirar {
+  position: absolute;
+  left: 600px;
+  top: 780px;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto;
+}
+.nv-hud .nv-mirar > button { width: 80px; height: 96px; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.nv-hud .nv-mirar .nv-ico { width: 48px; height: 48px; }
+.nv-hud .nv-mirar > button.is-activo { background: var(--nv-h-caja); color: var(--nv-h-vida); }
+.nv-hud .nv-mirar > button:disabled { color: var(--nv-h-perdida); cursor: default; }
+.nv-hud .nv-mirar.is-saliendo { pointer-events: none; animation: nv-hud-sale 260ms ease-in forwards; }
+/* el recorrido del mapa antes de cada nivel (ui.js pone is-recorrido): el ojito encendido, en tinta llena, y la flecha del
+   sentido en amarillo con un pulso; sin movimiento, encendido y quieto */
+.nv-hud .nv-mirar.is-recorrido > button { background: var(--nv-h-caja); }
+.nv-hud .nv-mirar.is-recorrido > button.is-activo { color: var(--nv-h-vida); animation: nv-hud-ojo 900ms ease-in-out infinite; }
+@keyframes nv-hud-ojo {
+  0%, 100% { box-shadow: var(--nv-bisel), var(--nv-sombra-sol), 0 0 0 0 rgba(255, 215, 83, 0); }
+  50% { box-shadow: var(--nv-bisel), var(--nv-sombra-sol), 0 0 0 7px rgba(255, 215, 83, .45); }
+}
+@keyframes nv-hud-sale { to { opacity: 0; } }
+
+/* la mano de «mantén» (solo nivel 1, la pone ui.js) */
+.nv-hud .nv-mano {
+  position: absolute;
+  left: 56px;
+  top: 820px;
+  width: 120px;
+  height: 120px;
+}
+.nv-hud .nv-mano .nv-ico { width: 68px; height: 68px; }
+
+/* pulsado (ui.js pone is-presionado al bajar el dedo) */
+.nv-hud button.is-presionado:not(:disabled),
+.nv-hud button:not(:disabled):active { transform: translateY(3px); box-shadow: var(--nv-bisel); }
+
+/* los sellos de ui.js (sello(): hoy el de práctica) bajo la banda, en una cápsula de tinta como el resto */
+.nv-hud .nv-hud-sello {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(196px + var(--mo-seg-arr, 0px));
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.nv-hud .ui-sello {
+  min-width: 120px;
+  min-height: 72px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--nv-h-caja);
+  color: var(--nv-h-txt);
+  --i-relleno: var(--nv-h-vida);
+  --i-tinta: var(--nv-h-caja);
+  font-family: "Black Ops One", sans-serif;
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+}
+.nv-hud .ui-sello__marca { font-size: 44px; }
+
+/* jugando (#ui[data-fase="juego"], lo pone ui.js en cada cuadro): todo se desvanece y quedan la pausa y reiniciar al 30 %; se aclara al
+   pasar el ratón, con el foco del teclado o al pulsarla. Antes del primer toque y al terminar el nivel, todo a la vista. */
+#ui[data-fase="juego"] .nv-hud .nv-hud-banda > .nv-pieza {
+  opacity: 0;
+  transition: opacity 500ms ease-in 120ms;
+}
+#ui[data-fase="juego"] .nv-hud :is(.nv-boton-pausa, .nv-boton-reiniciar) {
+  opacity: .3;
+  transition: opacity 500ms ease-in 120ms;
+}
+#ui[data-fase="juego"] .nv-hud:has(:focus-visible) .nv-hud-banda > .nv-pieza,
+#ui[data-fase="juego"] .nv-hud :is(.nv-boton-pausa, .nv-boton-reiniciar):is(:focus-visible, :active, .is-presionado) { opacity: 1; transition: opacity 160ms ease-out; }
+@media (hover: hover) {
+  #ui[data-fase="juego"] .nv-hud :is(.nv-boton-pausa, .nv-boton-reiniciar):hover { opacity: 1; transition: opacity 160ms ease-out; }
+}
+
+/* con la pausa abierta (su capa .nv-pausa) la banda se ve entera y nítida encima del velo: ahí se resta lo que cuestan las
+   ayudas (mesa ui-nueva/pausa.html, capa 4) */
+#ui:has(> .nv-pausa) .nv-hud :is(.nv-hud-banda > .nv-pieza, .nv-boton-pausa, .nv-boton-reiniciar) { opacity: 1; transition: none; }
+
+/* los avisos de ui.js, bajo la banda (no encima de ella) */
+#ui > .nv-hud ~ .mo-avisos { top: calc(196px + var(--mo-seg-arr, 0px)); }
+
+/* sin movimiento: sin fundidos (los golpes y salidas animadas ni se piden: ui.js y cuadro() miran h.sinMovimiento()) */
+#ui.acc-sin-movimiento .nv-hud * { transition: none !important; }
+#ui.acc-sin-movimiento .nv-hud .nv-mirar.is-recorrido > button.is-activo { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-hud * { transition: none !important; }
+  .nv-hud .nv-mirar.is-recorrido > button.is-activo { animation: none; }
+}

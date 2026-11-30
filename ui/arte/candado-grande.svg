@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Candado grande industrial (acero y placa de seguridad) -->
+
+  <!-- Arco de acero -->
+  <path d="M74 114 V74 A54 54 0 0 1 182 74 V114"
+        fill="none" stroke="#14162E" stroke-width="34" stroke-linecap="round"/>
+  <path d="M74 114 V74 A54 54 0 0 1 182 74 V114"
+        fill="none" stroke="#D8D3C8" stroke-width="20" stroke-linecap="round"/>
+  <!-- Luz izquierda y sombra derecha del arco -->
+  <path d="M68 108 V74 A60 60 0 0 1 128 18"
+        fill="none" stroke="#FFFDF6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M188 74 V110"
+        fill="none" stroke="#8C877B" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Cuerpo blindado -->
+  <path d="M58 108 H198 L212 122 V214 L198 228 H58 L44 214 V122 Z"
+        fill="#6A6CA8" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Luz y sombra planas del cuerpo -->
+  <path d="M60 112 H192 L200 120 H64 L52 132 V210 L48 206 V124 Z" fill="#9799D2"/>
+  <path d="M196 122 L208 134 V212 L194 224 H176 L194 206 V122 Z" fill="#47497E"/>
+
+  <!-- Remaches de esquina -->
+  <circle cx="64" cy="130" r="6" fill="#D8D3C8" stroke="#14162E" stroke-width="3.5"/>
+  <circle cx="192" cy="130" r="6" fill="#D8D3C8" stroke="#14162E" stroke-width="3.5"/>
+
+  <!-- Franja de seguridad inferior -->
+  <rect x="48" y="188" width="160" height="26"
+        fill="#FFD81F" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#14162E">
+    <polygon points="54,212 68,190 82,190 68,212"/>
+    <polygon points="84,212 98,190 112,190 98,212"/>
+    <polygon points="114,212 128,190 142,190 128,212"/>
+    <polygon points="144,212 158,190 172,190 158,212"/>
+    <polygon points="174,212 188,190 202,190 188,212"/>
+  </g>
+  <rect x="48" y="188" width="160" height="26" fill="none" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Bocallave central -->
+  <circle cx="128" cy="148" r="24" fill="#9799D2" stroke="#14162E" stroke-width="5"/>
+  <circle cx="128" cy="142" r="10" fill="#171A3A"/>
+  <path d="M121 146 H135 L138 168 H118 Z" fill="#171A3A"/>
+</svg>

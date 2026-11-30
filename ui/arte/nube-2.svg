@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <!-- Nube plana de anime 2: formación alta y estilizada (sin contorno de tinta) -->
+  <!-- Sutil borde rosa acento (<2%) -->
+  <path d="M12 176 C36 164 50 144 64 134 C66 106 86 90 108 92 C100 56 122 22 158 18 C192 14 218 40 220 72 C248 68 272 86 276 112 C298 104 326 114 334 138 C348 142 354 156 346 170 Z"
+        fill="#FFB3D9"/>
+  <!-- Masa blanca iluminada -->
+  <path d="M16 178 C40 166 54 146 68 136 C70 108 90 92 112 94 C104 58 126 24 162 20 C196 16 222 42 224 74 C252 70 276 88 280 114 C302 106 328 116 336 140 C350 144 354 158 344 172 C314 194 258 202 210 192 C176 208 118 204 92 184 C62 188 32 186 16 178 Z"
+        fill="#FFFFFF"/>
+  <!-- Sombra cel lila esculpida -->
+  <path d="M52 176 C76 162 94 154 112 162 C122 132 150 118 176 128 C178 96 200 74 224 78 C246 82 262 100 264 122 C288 118 312 128 322 148 C338 152 344 162 338 174 C310 194 256 202 210 190 C176 206 122 202 96 182 C76 184 62 182 52 176 Z"
+        fill="#A9B4F5"/>
+  <!-- Lenguas de luz recortadas sobre la sombra -->
+  <path d="M114 148 C126 118 162 106 194 122 C164 126 144 138 132 160 Z" fill="#FFFFFF"/>
+  <path d="M236 146 C250 124 278 118 298 132 C276 136 258 148 244 166 Z" fill="#FFFFFF"/>
+  <path d="M182 54 C194 46 210 48 218 60 C206 58 194 64 184 74 Z" fill="#D6E4FF"/>
+</svg>

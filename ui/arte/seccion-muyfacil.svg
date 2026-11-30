@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Sección Muy fácil: bloque domo inicial rosa con estrella dorada de bienvenida y destellos -->
+
+  <!-- Destellos suaves -->
+  <path d="M46 64 L51 75 L62 80 L51 85 L46 96 L41 85 L30 80 L41 75 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M212 80 L216 89 L225 93 L216 97 L212 106 L208 97 L199 93 L208 89 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Cúpula suave de bloque inicial (forma domo) -->
+  <g>
+    <path d="M66 158 C66 116 92 94 128 94 C164 94 190 116 190 158 Z"
+          fill="#FF94C6" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Brillo plano superior izquierdo -->
+    <path d="M78 148 C80 122 96 106 116 102 C104 116 96 132 95 148 Z"
+          fill="#FFFDF6" fill-opacity="0.55"/>
+    <!-- Sombra plana derecha -->
+    <path d="M162 106 C176 118 184 134 185 154 H158 C162 136 164 118 156 103 Z"
+          fill="#B84B82"/>
+  </g>
+
+  <!-- Zócalo / base redondeada de primeros bloques -->
+  <g>
+    <rect x="46" y="158" width="164" height="60" rx="14"
+          fill="#FF94C6" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Sombra plana derecha/inferior -->
+    <path d="M56 204 H196 V170 H204 V206 C204 211 200 214 194 214 H62 C58 214 56 211 56 204 Z"
+          fill="#B84B82"/>
+    <!-- Brillo plano superior izquierdo -->
+    <rect x="55" y="165" width="110" height="9" rx="4.5" fill="#FFFDF6" fill-opacity="0.58"/>
+    <!-- Placa amarilla de obra y remaches -->
+    <rect x="104" y="179" width="48" height="18" rx="6"
+          fill="#FFE44D" stroke="#14162E" stroke-width="4.5"/>
+    <circle cx="72" cy="188" r="5.5" fill="#FFCCE4" stroke="#14162E" stroke-width="3.5"/>
+    <circle cx="184" cy="188" r="5.5" fill="#FFCCE4" stroke="#14162E" stroke-width="3.5"/>
+  </g>
+
+  <!-- Estrella amable coronando el bloque inicial -->
+  <g>
+    <path d="M128 38 L140 65 L170 68 L148 89 L154 118 L128 103 L102 118 L108 89 L86 68 L116 65 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Faceta de luz izquierda -->
+    <polygon points="128,46 119,68 94,71 120,76 128,60"
+             fill="#FFFDF6" fill-opacity="0.65"/>
+    <!-- Faceta de sombra derecha -->
+    <polygon points="162,71 144,88 149,112 128,99 128,103 154,118 148,89 170,68"
+             fill="#FF7F11" fill-opacity="0.45"/>
+  </g>
+</svg>

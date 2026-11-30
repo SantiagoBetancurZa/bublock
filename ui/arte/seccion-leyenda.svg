@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Sección Leyenda: corona dorada sobre bloque morado imponente -->
+
+  <!-- Destellos reales -->
+  <path d="M36 92 L42 106 L56 112 L42 118 L36 132 L30 118 L16 112 L30 106 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M220 74 L225 86 L237 91 L225 96 L220 108 L215 96 L203 91 L215 86 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bloque morado en falso 3D -->
+  <g>
+    <!-- Cara superior -->
+    <polygon points="48,130 68,110 208,110 188,130"
+             fill="#C59CF2" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Cara derecha -->
+    <polygon points="188,130 208,110 208,208 188,228"
+             fill="#5E2B9E" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Cara frontal -->
+    <rect x="48" y="130" width="140" height="98" rx="3"
+          fill="#9B5DE5" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Brillo cel y agujeros -->
+    <polygon points="58,135 92,135 66,196 52,196" fill="#FFFDF6" fill-opacity="0.32"/>
+    <circle cx="84" cy="158" r="5" fill="#5E2B9E"/>
+    <circle cx="152" cy="158" r="5" fill="#5E2B9E"/>
+    <!-- Franja dorada inferior -->
+    <rect x="48" y="198" width="140" height="30"
+          fill="#FFD81F" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+    <g fill="#14162E">
+      <polygon points="56,226 72,200 88,200 72,226"/>
+      <polygon points="94,226 110,200 126,200 110,226"/>
+      <polygon points="132,226 148,200 164,200 148,226"/>
+      <polygon points="168,226 184,200 186,200 186,226"/>
+    </g>
+    <rect x="48" y="198" width="140" height="30" fill="none" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Corona dorada encima -->
+  <g transform="translate(0, -6)">
+    <path d="M68 126 L56 62 L94 88 L122 44 L150 88 L188 62 L176 126 Z"
+          fill="#FFD81F" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Sombra plana derecha de la corona -->
+    <polygon points="122,44 150,88 188,62 176,126 132,126 138,88" fill="#FF7F11" fill-opacity="0.35"/>
+    <!-- Brillo plano izquierda -->
+    <polygon points="62,74 74,118 82,118 72,78" fill="#FFFDF6" fill-opacity="0.55"/>
+    <!-- Banda inferior de la corona -->
+    <rect x="66" y="112" width="112" height="18" rx="4"
+          fill="#FFE44D" stroke="#14162E" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Gemas de la corona -->
+    <circle cx="122" cy="121" r="6" fill="#FF4D3D" stroke="#14162E" stroke-width="3.5"/>
+    <circle cx="88" cy="121" r="4.5" fill="#2F9BFF" stroke="#14162E" stroke-width="3"/>
+    <circle cx="156" cy="121" r="4.5" fill="#2F9BFF" stroke="#14162E" stroke-width="3"/>
+    <!-- Perlas en puntas -->
+    <circle cx="56" cy="58" r="6.5" fill="#FFFDF6" stroke="#14162E" stroke-width="4.5"/>
+    <circle cx="122" cy="40" r="8" fill="#FFFDF6" stroke="#14162E" stroke-width="4.5"/>
+    <circle cx="188" cy="58" r="6.5" fill="#FFFDF6" stroke="#14162E" stroke-width="4.5"/>
+  </g>
+</svg>

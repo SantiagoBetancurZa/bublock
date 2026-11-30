@@ -1,0 +1,53 @@
+{
+  "tramos": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      8,
+      9
+    ]
+  ],
+  "secciones": {
+    "muyfacil": [
+      "muyfacil-1.mp3",
+      "muyfacil-2.mp3",
+      "muyfacil-3.mp3",
+      "muyfacil-4.mp3"
+    ],
+    "easy": [
+      "easy-1.mp3",
+      "easy-2.mp3",
+      "easy-3.mp3",
+      "easy-4.mp3"
+    ],
+    "normal": [
+      "normal-1.mp3",
+      "normal-2.mp3",
+      "normal-3.mp3",
+      "normal-4.mp3"
+    ],
+    "dificil": [
+      "dificil-1.mp3",
+      "dificil-2.mp3",
+      "dificil-3.mp3",
+      "dificil-4.mp3"
+    ],
+    "leyenda": [
+      "leyenda-1.mp3",
+      "leyenda-2.mp3",
+      "leyenda-3.mp3",
+      "leyenda-4.mp3"
+    ]
+  },
+  "portada": "portada.mp3"
+}

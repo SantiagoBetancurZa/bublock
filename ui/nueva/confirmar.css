@@ -1,0 +1,233 @@
+/* ui/nueva/confirmar.css · Headache Ball · la confirmación. En partida (.is-partida) es la pausa sin palabras: velo de tinta,
+   plano blueprint, bloques naranja con contorno blanco, la fila nítida de la pila con su franja de peligro. Fuera (.is-fuera) es
+   la tarjeta clara de Opciones con su título corto, cifras y dos botones con palabra (la cinta de obra en rojo ladrillo si es
+   peligrosa). Todo bajo .nv-confirmar, en el escenario de 720 × 1280. */
+
+.nv-confirmar {
+  --nv-c-tinta: #191C41;
+  --nv-c-contorno: #14162E;
+  --nv-c-claro: #EEF5FC;
+  --nv-c-chip: #D0DEEE;
+  --nv-c-amarillo: #FFD753;
+  --nv-c-naranja: #FF9B29;
+  --nv-c-peligro-borde: #D77872;
+  --nv-c-peligro-txt: #9E342C;
+  --nv-sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --nv-bisel: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);
+  --nv-bisel-claro: inset 0 4px 0 rgba(255, 255, 255, .55), inset 0 -5px 0 rgba(25, 28, 65, .08);
+  --nv-franja: repeating-linear-gradient(-45deg, #191C41 0 10px, #FFD753 10px 20px) left bottom / 100% 14px no-repeat;
+  --nv-cinta: repeating-linear-gradient(-45deg, var(--nv-c-peligro-borde) 0 14px, var(--nv-c-claro) 14px 28px);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nv-confirmar .nv-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.nv-confirmar .nv-ico { display: block; flex: none; }
+
+/* el velo de la pausa: el juego (o la pantalla de detrás) congelado, en tinta y difuminado */
+.nv-confirmar .nv-cf-velo {
+  position: absolute; inset: 0; z-index: 0;
+  background: rgba(25, 28, 65, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ── la fila nítida de la pila: «no» y «sí» ── */
+.nv-confirmar .nv-cf-fila {
+  position: absolute; z-index: 2;
+  left: 40px; top: 1048px; width: 640px; height: 120px;
+  display: flex; gap: 16px;
+}
+.nv-confirmar .nv-boton {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  margin: 0; padding: 0 20px; border: 0; border-radius: 14px;
+  display: grid; place-items: center; align-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.nv-confirmar .nv-boton:is(.is-presionado, :active) { transform: translateY(3px); }
+
+/* =============================== en partida: solo iconos y dibujo =============================== */
+.nv-confirmar.is-partida { touch-action: none; }
+.nv-confirmar .nv-cf-contraluz {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 400px 115px at 360px 1108px, rgba(238, 245, 252, .34) 50%, rgba(238, 245, 252, 0) 100%),
+              radial-gradient(ellipse 430px 410px at 360px 520px, rgba(150, 212, 255, .6) 55%, rgba(150, 212, 255, 0) 100%);
+}
+.nv-confirmar .nv-cf-plano {
+  position: absolute; z-index: 2;
+  left: 40px; top: calc(200px + var(--mo-seg-arr, 0px));
+  width: 640px; height: 640px;
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--nv-sombra-sol);
+}
+.nv-confirmar .nv-cf-dibujo,
+.nv-confirmar .nv-bp-atm { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.nv-confirmar .nv-bp-fondo { fill: #0064D6; }
+.nv-confirmar .nv-bp-rejilla { fill: none; stroke: #417BEE; stroke-width: 1; }
+.nv-confirmar .nv-bp-marco { fill: none; stroke: #417BEE; stroke-width: 4; }
+.nv-confirmar .nv-bp-esquinas { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: square; }
+.nv-confirmar .nv-bp-marcas { fill: none; stroke: #FFFFFF; stroke-width: 2; opacity: .6; }
+.nv-confirmar .nv-bp-luz { background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 255, 255, .18), transparent 100%); }
+.nv-confirmar .nv-bp-vineta { background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, rgba(0, 0, 0, .12) 100%); }
+.nv-confirmar .nv-bp-grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: .05;
+}
+.nv-confirmar .nv-cf-suelo { fill: none; stroke: #FFFFFF; stroke-width: 4; }
+.nv-confirmar .nv-cf-terreno { fill: none; stroke: #FFFFFF; stroke-width: 2; opacity: .35; }
+
+/* el icono de lo que se pide, en grande y en blanco de plano, con su «?» amarilla */
+.nv-confirmar .nv-cf-grande { color: #FFFFFF; }
+/* el icono grande es un botón (el «sí»): un cerco a trazos que se enciende al pasar y se hunde al pulsar */
+.nv-confirmar .nv-cf-toca {
+  position: absolute; z-index: 3; margin: 0; padding: 0; border: 4px dashed rgba(255, 255, 255, .4); border-radius: 28px;
+  background: rgba(255, 255, 255, .04); cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 90ms ease, box-shadow 120ms ease;
+}
+@media (hover: hover) {
+  .nv-confirmar .nv-cf-toca:hover { background: rgba(255, 215, 83, .2); border-color: var(--nv-c-amarillo, #FFD753); border-style: solid;
+    box-shadow: 0 0 0 6px rgba(255, 215, 83, .22), 0 0 38px rgba(255, 215, 83, .45); }
+}
+.nv-confirmar .nv-cf-toca:is(.is-presionado, :active) { background: rgba(255, 215, 83, .32); border-color: var(--nv-c-amarillo, #FFD753); border-style: solid; transform: translateY(4px) scale(.98); }
+.nv-confirmar .nv-cf-toca:focus-visible { outline: none; border-color: #FFFFFF; border-style: solid; }
+.nv-confirmar .nv-cf-pregunta circle { fill: var(--nv-c-amarillo); stroke: var(--nv-c-tinta); stroke-width: 5; }
+.nv-confirmar .nv-cf-pregunta text { fill: var(--nv-c-tinta); font: 400 50px/1 "Black Ops One", sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+/* salir: la torre de la ronda (bloques naranja con contorno blanco; el nivel en curso en tinta; lo que falta a trazos), tachada */
+.nv-confirmar .nv-cf-piso text { font-family: "Black Ops One", sans-serif; text-anchor: middle; dominant-baseline: central; }
+.nv-confirmar .nv-cf-piso.is-hecho rect { fill: var(--nv-c-naranja); stroke: #FFFFFF; stroke-width: 4; }
+.nv-confirmar .nv-cf-piso.is-hecho text { fill: var(--nv-c-tinta); }
+.nv-confirmar .nv-cf-piso.is-actual rect { fill: var(--nv-c-tinta); stroke: var(--nv-c-amarillo); stroke-width: 4; }
+.nv-confirmar .nv-cf-piso.is-actual text { fill: var(--nv-c-amarillo); }
+.nv-confirmar .nv-cf-piso.is-falta rect { fill: rgba(255, 255, 255, .10); stroke: rgba(255, 255, 255, .7); stroke-width: 3; stroke-dasharray: 10 8; }
+.nv-confirmar .nv-cf-piso.is-falta text { fill: rgba(255, 255, 255, .6); }
+.nv-confirmar .nv-cf-tache-fondo { fill: none; stroke: var(--nv-c-tinta); stroke-width: 20; stroke-linecap: round; }
+.nv-confirmar .nv-cf-tache { fill: none; stroke: var(--nv-c-amarillo); stroke-width: 9; stroke-linecap: round; }
+
+/* la solución: lo que cuesta, en cápsulas de tinta como el HUD (sus puntos y la ronda sin 3 estrellas) */
+.nv-confirmar .nv-cf-lado {
+  position: absolute; left: 350px; width: 270px; top: 230px; height: 240px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+}
+.nv-confirmar .nv-cf-chip {
+  height: 80px; min-width: 200px; padding: 0 22px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--nv-c-tinta); color: var(--nv-c-claro);
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+}
+.nv-confirmar .nv-cf-chip b { font: 400 36px/1 "Black Ops One", sans-serif; letter-spacing: .02em; white-space: nowrap; }
+.nv-confirmar .nv-cf-chip .nv-ico { width: 40px; height: 40px; color: var(--nv-c-amarillo); }
+.nv-confirmar .nv-cf-chip-estrellas { color: var(--nv-c-amarillo); }
+.nv-confirmar .nv-cf-sin3 { display: block; width: 120px; height: 42px; overflow: visible; }
+
+/* los botones: tinta con la franja de peligro al pie, iconos blanco cielo; el «sí», su icono en amarillo con su visto bueno */
+.nv-confirmar.is-partida .nv-boton {
+  padding-bottom: 14px;
+  background: var(--nv-franja), var(--nv-c-tinta);
+  color: var(--nv-c-claro);
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+}
+.nv-confirmar.is-partida .nv-boton:is(.is-presionado, :active) { box-shadow: var(--nv-bisel); }
+.nv-confirmar.is-partida .nv-boton .nv-ico { width: 56px; height: 56px; }
+.nv-confirmar.is-partida .nv-boton.is-si { color: var(--nv-c-amarillo); }
+.nv-confirmar .nv-cf-si { position: relative; display: block; }
+.nv-confirmar .nv-cf-visto {
+  position: absolute; right: -18px; bottom: -8px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--nv-c-amarillo); color: var(--nv-c-tinta);
+  box-shadow: 0 0 0 3px var(--nv-c-tinta);
+}
+.nv-confirmar.is-partida .nv-cf-visto .nv-ico { width: 20px; height: 20px; }
+
+/* la banda del HUD encima del velo, como en la pausa (ahí se ve lo que restan las ayudas), y sin avisos a la vista (#44) */
+#ui:has(> .nv-confirmar.is-partida) .nv-hud :is(.nv-hud-banda > .nv-pieza, .nv-boton-pausa, .nv-boton-reiniciar) { opacity: 1; transition: none; }
+#ui:has(> .nv-confirmar.is-partida) > .mo-avisos { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* =============================== fuera de la partida: la tarjeta clara de Opciones =============================== */
+.nv-confirmar.is-fuera {
+  --t-boton: "Russo One", "Rajdhani", "ZCOOL QingKe HuangYou", sans-serif; --t-peso: 400; --t-x: 1;
+  color: var(--nv-c-tinta);
+  font-family: var(--t-boton); font-weight: var(--t-peso);
+}
+html[data-escritura="han"] .nv-confirmar.is-fuera { --t-boton: "ZCOOL QingKe HuangYou", sans-serif; --t-x: 1.18; }
+html[data-escritura="devanagari"] .nv-confirmar.is-fuera { --t-boton: "Rajdhani", sans-serif; --t-peso: 700; --t-x: 1.24; }
+
+.nv-confirmar .nv-cf-tarjeta {
+  position: absolute; z-index: 2;
+  left: 40px; top: calc(300px + var(--mo-seg-arr, 0px)); width: 640px; min-height: 520px;
+  padding: 48px 40px;
+  display: grid; justify-items: center; align-content: center; gap: 32px;
+  background: var(--nv-c-claro); color: var(--nv-c-tinta);
+  border: 4px solid var(--nv-c-contorno); border-radius: 6px;
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .7), inset 0 -8px 0 rgba(25, 28, 65, .10), var(--nv-sombra-sol);
+}
+.nv-confirmar.is-peligro .nv-cf-tarjeta {
+  border: 10px solid transparent;
+  background: linear-gradient(var(--nv-c-claro), var(--nv-c-claro)) padding-box, var(--nv-cinta) border-box;
+  box-shadow: var(--nv-sombra-sol);
+}
+.nv-confirmar .nv-cf-icono .nv-ico { width: 120px; height: 120px; }
+.nv-confirmar.is-peligro .nv-cf-icono { color: var(--nv-c-peligro-txt); }
+.nv-confirmar .nv-cf-titulo {
+  margin: 0; max-width: 100%;
+  font: var(--t-peso) calc(44px * var(--t-x))/1.1 var(--t-boton);
+  letter-spacing: .04em; text-transform: uppercase; text-align: center;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.nv-confirmar.is-peligro .nv-cf-titulo { color: var(--nv-c-peligro-txt); }
+/* lo que vuelve a cero: estrellas y niveles, en cifras */
+.nv-confirmar .nv-cf-efecto { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.nv-confirmar .nv-cf-cero {
+  display: inline-flex; align-items: center; gap: 14px; padding: 12px 28px; border-radius: 12px;
+  background: var(--nv-c-chip); color: var(--nv-c-tinta);
+  box-shadow: var(--nv-bisel-claro);
+}
+.nv-confirmar .nv-cf-cero b { font: 400 44px/1 "Black Ops One", sans-serif; letter-spacing: .02em; }
+.nv-confirmar .nv-cf-cero b.is-cero { color: var(--nv-c-peligro-txt); }
+.nv-confirmar .nv-cf-cero .nv-ico { width: 40px; height: 40px; }
+.nv-confirmar .nv-cf-cero .nv-cf-flecha { width: 34px; height: 34px; opacity: .55; }
+
+/* botones con su palabra (Russo en mayúsculas, como la pila del fin de ronda) */
+.nv-confirmar.is-fuera .nv-boton {
+  font: var(--t-peso) calc(28px * var(--t-x))/1 var(--t-boton);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.nv-confirmar .nv-cf-et { display: inline-flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
+.nv-confirmar .nv-cf-txt { white-space: nowrap; }
+.nv-confirmar.is-fuera .nv-boton .nv-ico { width: 40px; height: 40px; }
+.nv-confirmar.is-fuera .nv-boton.is-no {
+  background: var(--nv-c-claro); color: var(--nv-c-tinta);
+  box-shadow: inset 0 0 0 4px var(--nv-c-contorno), var(--nv-bisel-claro), var(--nv-sombra-sol);
+}
+.nv-confirmar.is-fuera .nv-boton.is-si {
+  padding-bottom: 14px; color: var(--nv-c-tinta);
+  background: var(--nv-franja), var(--nv-c-amarillo);
+  box-shadow: var(--nv-bisel-claro), var(--nv-sombra-sol);
+}
+.nv-confirmar.is-fuera.is-peligro .nv-boton.is-si {
+  padding-bottom: 0; color: var(--nv-c-peligro-txt);
+  border: 10px solid transparent;
+  background: linear-gradient(var(--nv-c-claro), var(--nv-c-claro)) padding-box, var(--nv-cinta) border-box;
+  box-shadow: var(--nv-sombra-sol);
+}
+
+/* ── la entrada (solo la primera vez y con movimiento) ── */
+.nv-confirmar.is-entrando .nv-cf-plano { animation: nv-cf-plano 300ms cubic-bezier(.2, .8, .3, 1) both; }
+.nv-confirmar.is-entrando .nv-cf-pregunta { animation: nv-cf-golpe 380ms cubic-bezier(.2, .8, .3, 1.3) 140ms both; transform-box: fill-box; transform-origin: 50% 50%; }
+.nv-confirmar.is-entrando .nv-cf-lado,
+.nv-confirmar.is-entrando .nv-cf-tache,
+.nv-confirmar.is-entrando .nv-cf-tache-fondo { animation: nv-cf-aparece 260ms ease-out 220ms both; }
+.nv-confirmar.is-fuera.is-entrando .nv-cf-velo { animation: nv-cf-aparece 220ms ease-out both; }
+.nv-confirmar.is-entrando .nv-cf-tarjeta { animation: nv-cf-sube 320ms cubic-bezier(.2, .8, .3, 1) 40ms both; }
+.nv-confirmar.is-entrando .nv-cf-fila { animation: nv-cf-fila 360ms cubic-bezier(.2, .8, .3, 1) 80ms both; }
+@keyframes nv-cf-aparece { from { opacity: 0; } }
+@keyframes nv-cf-plano { from { opacity: 0; transform: scale(.96); } }
+@keyframes nv-cf-golpe { from { opacity: 0; transform: scale(1.6); } }
+@keyframes nv-cf-sube { from { opacity: 0; transform: translateY(28px); } }
+@keyframes nv-cf-fila { from { opacity: 0; transform: translateY(80px); } }
+
+#ui.acc-sin-movimiento .nv-confirmar * { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-confirmar * { transition: none !important; animation: none !important; }
+}

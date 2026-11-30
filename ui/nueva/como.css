@@ -1,0 +1,170 @@
+/* ui/nueva/como.css · Headache Ball · «Cómo se juega» (capa «como»; contrato en ui/nueva/CONTRATO.md). Se abre sobre la
+   bienvenida o sobre la pausa: el velo de la pausa (más tinta, para leer), el título en Black Ops One, las viñetas de tinta con
+   el plano blueprint y su frase en Russo One, los puntos de página y, abajo, «Siguiente» / «¡Entendido!» con la forma de la
+   opción nítida de la bienvenida (amarilla, esquinas cortadas, franja de peligro), en su mismo sitio, y el de volver a su
+   lado. Tres páginas: 1 · cuatro viñetas en rejilla y el plazo; 2 · «¡Es una obra!» (título amarillo con el cono, la frase
+   de planear, tres viñetas anchas y el letrero de obra); 3 · en la partida (tres viñetas anchas). Escenario de 720 × 1280. */
+
+#ui .nv-como {
+  --c-tinta: #191C41; --c-claro: #EEF5FC; --c-amarillo: #FFD753;
+  --sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --bisel: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);
+  --t-titulo: "Black Ops One", "Russo One", sans-serif;
+  --t-texto: "Russo One", sans-serif;
+  z-index: 6;
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom; /* deslizar en horizontal pasa de página (como.js); lo demás, como siempre */
+  color: var(--c-claro);
+}
+
+/* el velo: tinta al 72 % y difuminado (lo de detrás queda lejos) */
+#ui .nv-como .nv-co-velo {
+  position: absolute; inset: 0;
+  background: rgba(25, 28, 65, .72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: nv-co-velo .25s ease-out both;
+}
+@keyframes nv-co-velo { from { opacity: 0; } }
+
+/* cada página ocupa el escenario; solo se ve la actual */
+#ui .nv-como .nv-co-pagina { position: absolute; inset: 0; }
+#ui .nv-como .nv-co-pagina[hidden] { display: none; }
+
+/* el título */
+#ui .nv-como .nv-co-titulo {
+  position: absolute; left: 40px; top: calc(104px + var(--mo-seg-arr, 0px)); width: 640px; height: 88px; margin: 0;
+  display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center;
+  font: 400 64px/1 var(--t-titulo); letter-spacing: .02em; text-transform: uppercase; color: var(--c-claro);
+  text-shadow: 0 5px 0 rgba(0, 0, 0, .25);
+  animation: nv-co-baja .35s cubic-bezier(.2, .8, .3, 1) both;
+}
+#ui .nv-como .nv-co-titulo span { display: inline-block; white-space: nowrap; }
+
+/* ¡Es una obra!: el título en el amarillo de lo tuyo, con el cono de obra delante, y la frase de planear debajo */
+#ui .nv-como .is-obra .nv-co-titulo { color: var(--c-amarillo); }
+#ui .nv-como .nv-co-cono { flex: none; width: 68px; height: 68px; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, .25)); }
+#ui .nv-como .nv-co-sub {
+  position: absolute; left: 40px; top: 194px; width: 640px; height: 52px; margin: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 400 26px/1.15 var(--t-texto); color: var(--c-claro);
+  animation: nv-co-baja .35s cubic-bezier(.2, .8, .3, 1) .06s both;
+}
+
+/* las viñetas: fichas de tinta con bisel y sombra de sol; el plano y su frase */
+#ui .nv-como :is(.nv-co-pasos, .nv-co-lista) { list-style: none; margin: 0; padding: 0; }
+#ui .nv-como :is(.nv-co-paso, .nv-co-fila) {
+  border-radius: 14px;
+  background: var(--c-tinta); box-shadow: var(--bisel), var(--sombra-sol);
+  animation: nv-co-sube .4s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(80ms + var(--i, 0) * 70ms);
+}
+#ui .nv-como .nv-co-plano { position: absolute; left: 12px; top: 12px; border-radius: 10px; overflow: hidden; }
+#ui .nv-como .nv-co-plano canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#ui .nv-como .nv-co-atm { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-como .nv-co-luz { background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 255, 255, .16), transparent 100%); }
+#ui .nv-como .nv-co-vineta { background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(0, 0, 0, .14) 100%); }
+#ui .nv-como .nv-co-num {
+  position: absolute; left: 8px; top: 8px; min-width: 32px; height: 32px; padding: 0 9px; border-radius: 8px;
+  background: var(--c-tinta); color: var(--c-claro); font: 400 21px/32px "Black Ops One", sans-serif; text-align: center;
+}
+#ui .nv-como .nv-co-texto {
+  position: absolute; margin: 0; overflow: hidden;
+  display: flex; align-items: center;
+  font: 400 23px/1.15 var(--t-texto); letter-spacing: .01em; color: var(--c-claro);
+}
+
+/* página 1: cuatro viñetas en rejilla (plano 280 × 220 arriba y la frase debajo) */
+#ui .nv-como .nv-co-paso { position: absolute; width: 304px; height: 336px; }
+#ui .nv-como .nv-co-paso .nv-co-plano { width: 280px; height: 220px; }
+#ui .nv-como .nv-co-paso .nv-co-texto { left: 14px; right: 14px; top: 240px; height: 84px; justify-content: center; text-align: center; }
+
+/* páginas 2 y 3: tres viñetas anchas (plano 256 × 160 a la izquierda y la frase a su lado) */
+#ui .nv-como .nv-co-lista { position: absolute; left: 40px; width: 640px; display: flex; flex-direction: column; gap: 12px; }
+#ui .nv-como .nv-co-pagina-1 .nv-co-lista { top: 256px; }
+#ui .nv-como .nv-co-pagina-2 .nv-co-lista { top: 276px; }
+#ui .nv-como .nv-co-fila { position: relative; flex: none; height: 184px; }
+#ui .nv-como .nv-co-fila .nv-co-plano { width: 256px; height: 160px; }
+#ui .nv-como .nv-co-fila .nv-co-texto { left: 288px; right: 20px; top: 12px; height: 160px; justify-content: flex-start; text-align: left; font-size: 25px; line-height: 1.18; }
+
+/* página 1: el plazo, en una línea con el reloj en amarillo */
+#ui .nv-como .nv-co-nota {
+  position: absolute; left: 40px; top: 890px; width: 640px; height: 52px; margin: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center;
+  font: 400 21px/1.2 var(--t-texto); color: var(--c-claro);
+  animation: nv-co-sube .4s cubic-bezier(.2, .8, .3, 1) .36s both;
+}
+#ui .nv-como .nv-co-nota .nv-ico { flex: none; width: 32px; height: 32px; color: var(--c-amarillo); }
+#ui .nv-como .nv-co-nota span { opacity: .9; }
+
+/* página 2: el letrero de obra (tinta, borde y letra amarillos, franja de peligro a la izquierda y el cono) */
+#ui .nv-como .nv-co-orden {
+  position: absolute; left: 40px; top: 846px; width: 640px; height: 92px; margin: 0; box-sizing: border-box;
+  padding: 0 24px 0 46px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left;
+  font: 400 27px/1.15 var(--t-texto); color: var(--c-amarillo);
+  background: repeating-linear-gradient(-45deg, var(--c-amarillo) 0 10px, var(--c-tinta) 10px 20px) left top / 22px 100% no-repeat, var(--c-tinta);
+  border: 4px solid var(--c-amarillo); border-radius: 14px;
+  box-shadow: var(--sombra-sol);
+  animation: nv-co-sello .5s cubic-bezier(.2, .8, .3, 1) .38s both;
+}
+#ui .nv-como .nv-co-orden .nv-ico { flex: none; width: 48px; height: 48px; }
+
+/* los puntos de página: el de la actual, largo y amarillo */
+#ui .nv-como .nv-co-puntos {
+  position: absolute; left: 40px; top: 952px; width: 640px; height: 24px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+#ui .nv-como .nv-co-puntos i { display: block; width: 14px; height: 14px; border-radius: 7px; background: rgba(238, 245, 252, .35); transition: width .2s ease, background-color .2s ease; }
+#ui .nv-como .nv-co-puntos i.is-activo { width: 40px; background: var(--c-amarillo); }
+
+/* «Siguiente» / «¡Entendido!»: la opción nítida de la bienvenida (mismo sitio, forma y acento); con «volver», se corre */
+#ui .nv-como .nv-co-listo {
+  position: absolute; left: 40px; top: 1000px; width: 640px; height: 160px; margin: 0; padding: 0 0 22px; border: 0; border-radius: 0;
+  appearance: none; -webkit-appearance: none; display: grid; place-items: center; text-align: center; cursor: pointer;
+  font: 400 52px/1.15 var(--t-texto); letter-spacing: .06em; text-transform: uppercase; color: var(--c-tinta);
+  background: repeating-linear-gradient(-45deg, var(--c-tinta) 0 14px, var(--c-amarillo) 14px 28px) left bottom / 100% 22px no-repeat, var(--c-amarillo);
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .28), inset 0 -8px 0 rgba(0, 0, 0, .22);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease;
+}
+#ui .nv-como.con-volver .nv-co-listo { left: 192px; width: 488px; }
+#ui .nv-como .nv-co-listo-texto { display: inline-block; white-space: nowrap; }
+
+/* volver: la misma forma en tinta, con la flecha */
+#ui .nv-como .nv-co-volver {
+  position: absolute; left: 40px; top: 1000px; width: 136px; height: 160px; margin: 0; padding: 0 0 22px; border: 0; border-radius: 0;
+  appearance: none; -webkit-appearance: none; display: grid; place-items: center; cursor: pointer; color: var(--c-claro);
+  background: repeating-linear-gradient(-45deg, var(--c-tinta) 0 14px, #34396F 14px 28px) left bottom / 100% 22px no-repeat, var(--c-tinta);
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .10), inset 0 -8px 0 rgba(0, 0, 0, .28);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease;
+}
+#ui .nv-como .nv-co-volver[hidden] { display: none; }
+#ui .nv-como .nv-co-volver .nv-ico { width: 60px; height: 60px; }
+#ui .nv-como :is(.nv-co-listo, .nv-co-volver):is(.is-presionado, :active) { transform: translateY(3px); }
+/* foco de teclado: las esquinas cortadas recortan el anillo, así que va por dentro, en tinta y blanco (como en la bienvenida) */
+#ui .nv-como .nv-co-listo:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 11px var(--c-tinta), inset 0 6px 0 rgba(255, 255, 255, .28), inset 0 -8px 0 rgba(0, 0, 0, .22);
+}
+#ui .nv-como .nv-co-volver:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 6px var(--c-amarillo), inset 0 0 0 11px var(--c-tinta), inset 0 -8px 0 rgba(0, 0, 0, .28);
+}
+
+@keyframes nv-co-sube { from { opacity: 0; transform: translateY(26px); } }
+@keyframes nv-co-baja { from { opacity: 0; transform: translateY(-20px); } }
+@keyframes nv-co-sello { 0% { opacity: 0; transform: scale(1.16) rotate(-1.5deg); } 60% { opacity: 1; transform: scale(.98) rotate(0); } 100% { transform: none; } }
+
+/* cada idioma en su escritura, como en las mesas: chino en ZCOOL QingKe HuangYou, hindi en Rajdhani 700 */
+html[data-escritura="han"] #ui .nv-como :is(.nv-co-titulo, .nv-co-sub, .nv-co-texto, .nv-co-nota, .nv-co-orden, .nv-co-listo) { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; letter-spacing: .08em; }
+html[data-escritura="devanagari"] #ui .nv-como :is(.nv-co-titulo, .nv-co-sub, .nv-co-texto, .nv-co-nota, .nv-co-orden, .nv-co-listo) { font-family: "Rajdhani", "Baloo 2", sans-serif; font-weight: 700; letter-spacing: .01em; }
+
+/* sin movimiento: nada entra animado (las viñetas quedan en su cuadro clave, lo decide como.js) */
+#ui .nv-como.is-quieta *,
+#ui.acc-sin-movimiento .nv-como * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #ui .nv-como * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240">
+  <!-- Nube plana de anime 1: cúmulo ancho de verano (sin contorno de tinta) -->
+  <!-- Sutil borde rosa acento (<2%) arriba a la izquierda -->
+  <path d="M24 206 C20 184 34 166 56 164 C60 132 88 108 122 114 C132 86 156 68 182 72 C192 32 232 10 272 20 C306 28 326 56 328 84 C362 82 390 108 394 140 C422 142 444 164 446 190 C464 194 474 208 468 216 Z"
+        fill="#FFB3D9"/>
+  <!-- Masa iluminada blanca principal -->
+  <path d="M28 208 C24 186 38 168 60 166 C64 134 92 110 126 116 C136 88 160 70 186 74 C196 34 236 12 276 22 C310 30 328 58 330 86 C364 84 392 110 396 142 C424 144 446 166 448 192 C466 196 474 208 466 216 C432 224 358 222 252 222 C142 222 62 220 28 208 Z"
+        fill="#FFFFFF"/>
+  <!-- Sombra intermedia cel azul pálido -->
+  <path d="M62 208 C76 184 104 176 126 188 C134 152 164 132 194 140 C206 102 246 84 282 96 C308 106 322 128 322 152 C354 144 388 162 396 190 C420 186 442 198 446 212 C384 222 148 222 62 208 Z"
+        fill="#D6E4FF"/>
+  <!-- Sombra lila propia abajo a la derecha -->
+  <path d="M118 212 C140 192 172 190 192 202 C202 168 238 152 272 164 C290 140 330 138 352 158 C374 148 408 160 418 184 C440 186 456 198 460 212 C406 222 208 222 118 212 Z"
+        fill="#A9B4F5"/>
+  <!-- Recorte de luz interior sobre el volumen de sombra -->
+  <path d="M214 150 C228 134 252 132 268 144 C248 146 232 154 222 168 Z" fill="#FFFFFF"/>
+  <path d="M312 160 C328 148 350 150 362 162 C344 162 328 168 316 180 Z" fill="#FFFFFF"/>
+</svg>

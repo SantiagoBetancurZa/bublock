@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Icono de aplicación: cuadrado redondeado, gancho con bloque naranja sobre cielo azul plano -->
+  <defs>
+    <clipPath id="app-clip">
+      <rect x="0" y="0" width="512" height="512" rx="108" ry="108"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#app-clip)">
+    <!-- Cielo azul anime en bandas planas (sin degradado) -->
+    <rect x="0" y="0" width="512" height="512" fill="#2F9BFF"/>
+    <rect x="0" y="0" width="512" height="128" fill="#2166E8"/>
+    <rect x="0" y="340" width="512" height="172" fill="#7FD6FF"/>
+
+    <!-- Nubes planas de anime abajo -->
+    <path d="M-20 430 C5 390 50 385 78 408 C100 375 152 385 162 422 C192 420 218 446 218 516 H-20 Z" fill="#FFFFFF"/>
+    <path d="M12 452 C44 432 86 436 108 456 C134 438 176 446 196 476 L218 516 H-20 Z" fill="#A9B4F5"/>
+    <path d="M312 516 C312 456 350 422 386 428 C404 388 452 384 476 410 C500 398 525 415 530 440 V516 Z" fill="#FFFFFF"/>
+    <path d="M332 516 C352 468 394 452 424 468 C452 444 494 448 526 472 V516 Z" fill="#A9B4F5"/>
+
+    <!-- Destellos en el cielo -->
+    <path d="M96 174 L104 196 L126 204 L104 212 L96 234 L88 212 L66 204 L88 196 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M418 144 L424 160 L440 166 L424 172 L418 188 L412 172 L396 166 L412 160 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Cable superior -->
+    <rect x="246" y="-4" width="20" height="42" fill="#8E94B8" stroke="#14162E" stroke-width="7"/>
+    <rect x="250" y="0" width="6" height="36" fill="#D5D9F0"/>
+
+    <!-- Eslingas -->
+    <line x1="256" y1="208" x2="176" y2="274" stroke="#14162E" stroke-width="18" stroke-linecap="round"/>
+    <line x1="256" y1="208" x2="176" y2="274" stroke="#8E94B8" stroke-width="8" stroke-linecap="round"/>
+    <line x1="256" y1="208" x2="334" y2="274" stroke="#14162E" stroke-width="18" stroke-linecap="round"/>
+    <line x1="256" y1="208" x2="334" y2="274" stroke="#8E94B8" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Gancho -->
+    <rect x="242" y="138" width="28" height="16" rx="4" fill="#8E94B8" stroke="#14162E" stroke-width="7"/>
+    <path d="M256 154 V166 C256 170 226 174 226 196 C226 213 242 224 260 222 C277 220 288 208 288 194"
+          fill="none" stroke="#14162E" stroke-width="32" stroke-linecap="round"/>
+    <path d="M256 154 V166 C256 170 226 174 226 196 C226 213 242 224 260 222 C277 220 288 208 288 194"
+          fill="none" stroke="#8E94B8" stroke-width="16" stroke-linecap="round"/>
+    <path d="M253 156 V165 C253 169 223 174 223 196 C223 209 233 218 245 221"
+          fill="none" stroke="#D5D9F0" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Motón amarillo -->
+    <path d="M206 34 H306 L322 50 V124 L306 140 H206 L190 124 V50 Z"
+          fill="#FFD81F" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+    <line x1="192" y1="116" x2="320" y2="116" stroke="#14162E" stroke-width="5"/>
+    <polygon points="212,138 228,116 244,116 228,138" fill="#14162E"/>
+    <polygon points="300,138 284,116 268,116 284,138" fill="#14162E"/>
+    <circle cx="256" cy="78" r="29" fill="#8E94B8" stroke="#14162E" stroke-width="6"/>
+    <circle cx="256" cy="78" r="14" fill="#D5D9F0" stroke="#14162E" stroke-width="5"/>
+
+    <!-- Bloque naranja principal (fuerte contorno para legibilidad a 64 px) -->
+    <g transform="rotate(3 256 368)">
+      <polygon points="104,284 134,254 402,254 372,284"
+               fill="#FFC46E" stroke="#14162E" stroke-width="10" stroke-linejoin="round"/>
+      <polygon points="372,284 402,254 402,434 372,464"
+               fill="#A8420A" stroke="#14162E" stroke-width="10" stroke-linejoin="round"/>
+      <polygon points="372,410 402,380 402,434 372,464"
+               fill="#C98A00" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="372,442 402,412 402,434 372,464" fill="#14162E"/>
+      <rect x="104" y="284" width="268" height="180" rx="3"
+            fill="#FF7F11" stroke="#14162E" stroke-width="10" stroke-linejoin="round"/>
+      <polygon points="122,292 184,292 140,404 114,404" fill="#FFC46E" fill-opacity="0.6"/>
+      <circle cx="174" cy="336" r="10" fill="#A8420A"/>
+      <circle cx="300" cy="336" r="10" fill="#A8420A"/>
+      <circle cx="174" cy="382" r="10" fill="#A8420A"/>
+      <circle cx="300" cy="382" r="10" fill="#A8420A"/>
+      <!-- Franja de seguridad -->
+      <rect x="104" y="410" width="268" height="54"
+            fill="#FFD81F" stroke="#14162E" stroke-width="9" stroke-linejoin="round"/>
+      <g fill="#14162E">
+        <polygon points="108,461 138,413 162,413 132,461"/>
+        <polygon points="158,461 188,413 212,413 182,461"/>
+        <polygon points="208,461 238,413 262,413 232,461"/>
+        <polygon points="258,461 288,413 312,413 282,461"/>
+        <polygon points="308,461 338,413 362,413 332,461"/>
+        <polygon points="354,461 371,433 371,461"/>
+      </g>
+      <rect x="104" y="410" width="268" height="54" fill="none" stroke="#14162E" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- Marco de tinta exterior del icono -->
+  <rect x="4" y="4" width="504" height="504" rx="104" ry="104" fill="none" stroke="#14162E" stroke-width="8"/>
+</svg>

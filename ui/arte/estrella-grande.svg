@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Estrella grande de premio cel-shaded -->
+  <path d="M128 22 L159 86 L230 96 L178 146 L191 217 L128 183 L65 217 L78 146 L26 96 L97 86 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Faceta de luz arriba a la izquierda -->
+  <polygon points="128,36 102,91 44,100 108,112 128,68" fill="#FFFDF6" fill-opacity="0.65"/>
+  <!-- Faceta de sombra abajo a la derecha -->
+  <polygon points="214,102 170,145 182,204 128,175 128,183 191,217 178,146 230,96" fill="#FF7F11" fill-opacity="0.55"/>
+  <polygon points="128,128 178,146 191,217 128,183" fill="#FF7F11" fill-opacity="0.28"/>
+
+  <!-- Destellos alrededor -->
+  <path d="M44 42 L48 52 L58 56 L48 60 L44 70 L40 60 L30 56 L40 52 Z"
+        fill="#FFFDF6" stroke="#14162E" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M214 166 L218 176 L228 180 L218 184 L214 194 L210 184 L200 180 L210 176 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

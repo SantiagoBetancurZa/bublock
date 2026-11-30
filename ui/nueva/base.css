@@ -1,0 +1,24 @@
+/* ui/nueva/base.css · Headache Ball · lo común de la interfaz nueva (contrato en ui/nueva/CONTRATO.md).
+   Cada pantalla vive en su raíz .nv-pantalla.nv-<nombre> (720 × 1280, el escenario del juego) y trae su propio CSS. */
+#ui .nv-pantalla { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: hidden; box-sizing: border-box; }
+#ui .nv-pantalla *, #ui .nv-pantalla *::before, #ui .nv-pantalla *::after { box-sizing: border-box; }
+
+/* «Volver» de Aventura, Opciones y Ranking (N.botonVolver, 29 nov 2026): cápsula de tinta arriba a la izquierda, en el cielo,
+   encima de las masas y bajo la viñeta y el grano */
+#ui .nv-pantalla .nv-volver {
+  position: absolute; z-index: 3; left: calc(40px + var(--mo-seg-izq, 0px)); top: calc(20px + var(--mo-seg-arr, 0px));
+  height: 68px; min-width: 68px; margin: 0; padding: 0 26px 0 18px; border: 0;
+  display: flex; align-items: center; gap: 12px;
+  -webkit-appearance: none; appearance: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+  background: #191C41; color: #EEF5FC;
+  font-family: var(--t-boton, "Russo One", sans-serif); font-weight: var(--t-boton-peso, 400); font-size: calc(26px * var(--t-x, 1));
+  line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  box-shadow: inset 0 5px 0 rgba(255,255,255,.12), inset 0 -6px 0 rgba(0,0,0,.3);
+}
+#ui .nv-pantalla .nv-volver svg { width: 38px; height: 38px; flex: none; }
+#ui .nv-pantalla .nv-volver:active { transform: translateY(3px); }
+#ui .nv-pantalla .nv-volver:focus-visible { outline: none;
+  box-shadow: inset 0 0 0 5px #FFD753, inset 0 0 0 9px #191C41, inset 0 5px 0 rgba(255,255,255,.12); }
+html[data-escritura="han"] #ui .nv-pantalla .nv-volver { font-family: "ZCOOL QingKe HuangYou", sans-serif; }
+html[data-escritura="devanagari"] #ui .nv-pantalla .nv-volver { font-family: "Rajdhani", sans-serif; font-weight: 700; }

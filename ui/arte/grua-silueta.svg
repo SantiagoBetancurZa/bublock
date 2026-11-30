@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <!-- Silueta de grúas y edificios para el pie de las pantallas (720 x 400, sin texto) -->
+
+  <!-- Plano lejano (más claro) -->
+  <g fill="#9799D2">
+    <!-- Edificios lejanos -->
+    <polygon points="0,400 0,250 48,250 48,214 96,214 96,258 134,258 134,174 170,174 170,152 210,152 210,174 238,174 238,244 294,244 294,196 364,196 364,256 410,256 410,136 446,136 446,118 486,118 486,136 516,136 516,226 574,226 574,186 638,186 638,238 676,238 676,204 720,204 720,400"/>
+    <!-- Antenas y depósitos lejanos -->
+    <rect x="188" y="130" width="4" height="24"/>
+    <rect x="464" y="96" width="4" height="24"/>
+
+    <!-- Grúa torre lejana derecha -->
+    <g stroke="#9799D2" fill="none">
+      <rect x="572" y="90" width="14" height="140" stroke-width="3"/>
+      <path d="M572 110 L586 126 M572 130 L586 146 M572 150 L586 166 M572 170 L586 186" stroke-width="2.5"/>
+      <polygon points="572,90 579,68 586,90" fill="#9799D2" stroke="none"/>
+      <rect x="524" y="84" width="150" height="10" stroke-width="3"/>
+      <path d="M532 94 L544 84 L556 94 L568 84 L592 94 L606 84 L620 94 L634 84 L648 94 L662 84" stroke-width="2.2"/>
+      <line x1="579" y1="68" x2="528" y2="84" stroke-width="2"/>
+      <line x1="579" y1="68" x2="664" y2="84" stroke-width="2"/>
+      <rect x="526" y="94" width="22" height="14" fill="#9799D2" stroke="none"/>
+      <line x1="646" y1="94" x2="646" y2="152" stroke-width="2"/>
+    </g>
+
+    <!-- Grúa torre lejana izquierda -->
+    <g stroke="#9799D2" fill="none">
+      <rect x="148" y="108" width="12" height="120" stroke-width="2.8"/>
+      <path d="M148 124 L160 138 M148 144 L160 158 M148 164 L160 178" stroke-width="2"/>
+      <rect x="108" y="102" width="128" height="8" stroke-width="2.5"/>
+      <line x1="154" y1="86" x2="112" y2="102" stroke-width="1.8"/>
+      <line x1="154" y1="86" x2="228" y2="102" stroke-width="1.8"/>
+      <polygon points="148,102 154,86 160,102" fill="#9799D2" stroke="none"/>
+      <rect x="110" y="110" width="18" height="12" fill="#9799D2" stroke="none"/>
+      <line x1="216" y1="110" x2="216" y2="162" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Plano cercano (edificio violeta pizarra #6A6CA8 + sombra #47497E) -->
+  <g>
+    <!-- Grúa principal en primer plano (centro-izquierda) -->
+    <g stroke="#6A6CA8" fill="none">
+      <rect x="292" y="128" width="18" height="200" stroke-width="4"/>
+      <path d="M292 152 L310 172 L292 192 L310 212 L292 232 L310 252 L292 272 L310 292" stroke-width="3"/>
+      <polygon points="292,128 301,96 310,128" fill="#6A6CA8" stroke="none"/>
+      <rect x="284" y="132" width="34" height="22" rx="2" fill="#47497E" stroke="none"/>
+      <!-- Pluma horizontal -->
+      <rect x="224" y="120" width="212" height="12" stroke-width="3.5"/>
+      <path d="M232 132 L248 120 L264 132 L280 120 L318 132 L336 120 L354 132 L372 120 L390 132 L408 120 L424 132" stroke-width="2.5"/>
+      <line x1="301" y1="96" x2="230" y2="120" stroke-width="2.5"/>
+      <line x1="301" y1="96" x2="424" y2="120" stroke-width="2.5"/>
+      <!-- Contrapeso -->
+      <rect x="226" y="132" width="32" height="18" fill="#47497E" stroke="none"/>
+      <!-- Cable y carga colgando -->
+      <line x1="398" y1="132" x2="398" y2="212" stroke="#47497E" stroke-width="2.8"/>
+      <rect x="386" y="212" width="24" height="18" rx="2" fill="#47497E" stroke="none"/>
+    </g>
+
+    <!-- Silueta de edificios cercanos al pie -->
+    <polygon fill="#6A6CA8" points="0,400 0,290 22,290 22,270 86,270 86,306 128,306 128,248 214,248 214,316 266,316 266,272 356,272 356,308 424,308 424,256 496,256 496,294 548,294 548,236 628,236 628,284 664,284 664,264 720,264 720,400"/>
+
+    <!-- Sombra propia derecha en edificios cercanos -->
+    <rect x="74" y="270" width="12" height="130" fill="#47497E"/>
+    <rect x="196" y="248" width="18" height="152" fill="#47497E"/>
+    <rect x="338" y="272" width="18" height="128" fill="#47497E"/>
+    <rect x="478" y="256" width="18" height="144" fill="#47497E"/>
+    <rect x="610" y="236" width="18" height="164" fill="#47497E"/>
+
+    <!-- Varillas de obra en azotea cercana -->
+    <g stroke="#47497E" stroke-width="3" stroke-linecap="round">
+      <line x1="142" y1="248" x2="142" y2="232"/>
+      <line x1="158" y1="248" x2="158" y2="228"/>
+      <line x1="174" y1="248" x2="174" y2="234"/>
+      <line x1="564" y1="236" x2="564" y2="218"/>
+      <line x1="582" y1="236" x2="582" y2="222"/>
+      <line x1="600" y1="236" x2="600" y2="216"/>
+    </g>
+  </g>
+</svg>

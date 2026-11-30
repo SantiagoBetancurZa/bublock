@@ -1,0 +1,97 @@
+/* ui/nueva/bienvenida.css · Headache Ball · la bienvenida (contrato en ui/nueva/CONTRATO.md).
+   La mesa ui-nueva/bienvenida.html aplanada: capa 2 (masas: título y menú en pila con esquinas cortadas), 4 (cielo y ciudad),
+   5 («Día del juego»: 60 % cielo claro, 30 % ciudad y título oscuros, 10 % acento solo en la opción nítida), 6 («Esquina
+   cortada»: Black Ops One en el título, Russo One en los botones), 7 (sol y rayos, bruma, brillo, viñeta y grano al 100 %) y
+   8 (el arte del juego: mástil, nubes, ciudad lejana, fachadas, el logo colgado de su gancho —antes, el bloque de concreto
+   con el título— y la franja de peligro en la nítida). Orden de pintado: fondo 0 · atmósfera de abajo 1 · masas 2 · gancho 3 · atmósfera de encima 4. */
+
+#ui .nv-bienvenida {
+  --c-cielo: #CEE8FC; --c-ciudad: #28274C; --c-titulo: #191C41; --c-act: #FFD753; --c-dif: #3A395F; --c-dif-txt: #585682;
+  --nv-giro: 0deg;
+  background: var(--c-cielo);
+  color: var(--c-titulo);
+  pointer-events: auto;
+  isolation: isolate;
+}
+#ui .nv-bienvenida .nv-bi-capa { position: absolute; inset: 0; pointer-events: none; }
+#ui .nv-bienvenida .nv-bi-fondo { z-index: 0; }
+#ui .nv-bienvenida .nv-bi-bajo { z-index: 1; }
+#ui .nv-bienvenida .nv-bi-masas { z-index: 2; }
+#ui .nv-bienvenida .nv-bi-gancho { z-index: 3; }
+#ui .nv-bienvenida .nv-bi-sobre { z-index: 4; }
+
+/* ── fondo: cielo (capa 4/5) y el arte del juego lavado hacia él (capa 8) ── */
+#ui .nv-bienvenida .nv-bi-mastil { position: absolute; left: -36px; top: 0; width: 112px; height: 760px;
+  background: url(../../assets/grua/mastil.png) 0 0 / 112px 112px repeat-y; opacity: .3; }
+#ui .nv-bienvenida .nv-bi-nube { position: absolute; display: block; opacity: .85; }
+#ui .nv-bienvenida .nv-bi-lejana { position: absolute; left: 0; width: 720px; top: 330px; height: 450px;
+  background: url(../../img/ciudad.webp) center bottom / 720px 450px no-repeat; opacity: .75; }
+/* la ciudad de cerca: fachadas del juego teñidas con el índigo de la ciudad; el menú queda sobre lo oscuro */
+#ui .nv-bienvenida .nv-bi-ciudad span { position: absolute; bottom: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-ciudad) 86%, transparent), color-mix(in srgb, var(--c-ciudad) 86%, transparent)),
+              url(../../assets/edificio/fachada.png) 0 0 / 240px 160px;
+  border-top: 8px solid color-mix(in srgb, var(--c-ciudad) 70%, #9898D8); }
+
+/* ── atmósfera (capa 7, al 100 %): debe sentirse más que verse ── */
+#ui .nv-bienvenida .nv-bi-atm { position: absolute; inset: 0; pointer-events: none; }
+/* luz del sol arriba a la izquierda, como en el juego: aclara donde está el título */
+#ui .nv-bienvenida .nv-bi-sol { background: radial-gradient(circle at 60px 30px, rgba(255,255,255,.75), rgba(255,255,255,0) 560px); opacity: .667; }
+#ui .nv-bienvenida .nv-bi-rayos {
+  background: repeating-conic-gradient(from 95deg at 40px -80px, rgba(255,255,255,0) 0deg 5deg, rgba(255,255,255,.2) 5deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  mask-image: radial-gradient(circle at 40px -80px, #000 0, transparent 760px);
+  opacity: .667; }
+/* bruma donde la ciudad toca el cielo: aleja lo de arriba y ayuda a que lo difuminado se sienta lejos */
+#ui .nv-bienvenida .nv-bi-bruma { background: linear-gradient(to bottom, rgba(206,232,252,0) 660px, rgba(206,232,252,.3) 705px, rgba(206,232,252,0) 800px); opacity: .667; }
+/* brillo cálido detrás de la opción nítida: la luz sobre la acción */
+#ui .nv-bienvenida .nv-bi-brillo { background: radial-gradient(ellipse 440px 230px at 360px 1080px, rgba(255,215,83,.45), rgba(255,215,83,0) 72%); opacity: .667; }
+/* viñeta: apaga los bordes vacíos */
+#ui .nv-bienvenida .nv-bi-vineta { background: radial-gradient(ellipse 120% 90% at 50% 42%, rgba(12,14,40,0) 58%, rgba(12,14,40,.5) 100%);
+  mix-blend-mode: multiply; opacity: .667; }
+/* grano: une todo en una misma superficie */
+#ui .nv-bienvenida .nv-bi-grano {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay; opacity: .14; }
+
+/* ── el logo del juego (#97: BuBlock), colgado de su gancho: reemplaza al bloque de concreto gris con el título. Todo lo
+   colgado gira junto con --nv-giro (lo pone el módulo en cada cuadro), como un péndulo desde la grúa, fuera de cuadro; el
+   sitio, el tamaño y el eje del giro los pone el módulo (LOGO en bienvenida.js) ── */
+#ui .nv-bienvenida .nv-bi-logo { position: absolute; margin: 0; padding: 0; rotate: var(--nv-giro); }
+#ui .nv-bienvenida .nv-bi-marca { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
+  filter: drop-shadow(0 10px 0 rgba(20, 22, 46, .16)); -webkit-user-drag: none; user-select: none; }
+/* el cable, alargado hasta más arriba del borde de la pantalla con su propio perfil (una tira de la imagen) */
+#ui .nv-bienvenida .nv-bi-cable { position: absolute; bottom: calc(100% - 1px); background: url(../../assets/logo/cable.png) 0 0 / 100% auto repeat-y; }
+/* los ojos vivos del bloque del logo (los pinta el pintor del juego) */
+#ui .nv-bienvenida .nv-bi-ojos { position: absolute; display: block; pointer-events: none; }
+
+/* ── el menú en pila (capa 2): solo la opción de abajo se ve nítida; las de arriba se alejan, más pequeñas y difuminadas.
+   Esquinas cortadas, eco del ◣ de los bloques. Puesto, tamaño, opacidad y desenfoque los pone el módulo. ── */
+#ui .nv-bienvenida .nv-bi-opcion {
+  position: absolute; margin: 0; padding: 0; border: 0; border-radius: 0; appearance: none; -webkit-appearance: none;
+  display: grid; place-items: center; text-align: center; cursor: pointer; pointer-events: auto;
+  /* capa 6, niveles 2 y 3: Russo One en mayúsculas y espaciada (la nítida más grande que las difuminadas) */
+  font-family: "Russo One", sans-serif; font-weight: 400; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase;
+  /* capa 5: las difuminadas en el índigo de la ciudad */
+  background: var(--c-dif); color: var(--c-dif-txt);
+  clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  /* capa 8: el bisel de los bloques del juego */
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22);
+  transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease, opacity .35s ease, filter .35s ease, font-size .35s ease;
+}
+#ui .nv-bienvenida .nv-bi-texto { white-space: nowrap; }
+/* la nítida: el acento amarillo (el 10 %) con la franja de peligro de las cargas abajo */
+#ui .nv-bienvenida .nv-bi-opcion.is-activa {
+  background: repeating-linear-gradient(-45deg, var(--c-titulo) 0 14px, var(--c-act) 14px 28px) left bottom / 100% 22px no-repeat, var(--c-act);
+  color: var(--c-titulo); padding-bottom: 22px;
+}
+#ui .nv-bienvenida .nv-bi-opcion.salta,
+#ui .nv-bienvenida.is-quieto .nv-bi-opcion { transition-duration: 0s; }
+/* foco de teclado: las esquinas cortadas recortan el anillo del kit, así que va por dentro, en tinta y blanco */
+#ui .nv-bienvenida .nv-bi-opcion:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 11px var(--c-titulo), inset 0 6px 0 rgba(255,255,255,.28), inset 0 -8px 0 rgba(0,0,0,.22);
+}
+
+/* cada idioma en su escritura, como en las mesas: chino en ZCOOL QingKe HuangYou, hindi en Rajdhani (Russo no las tiene) */
+html[data-escritura="han"] #ui .nv-bienvenida .nv-bi-opcion { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; letter-spacing: .12em; }
+html[data-escritura="devanagari"] #ui .nv-bienvenida .nv-bi-opcion { font-family: "Rajdhani", "Baloo 2", sans-serif; font-weight: 700; letter-spacing: .02em; }

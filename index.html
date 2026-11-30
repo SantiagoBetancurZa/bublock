@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BuBlock</title>
+<script>
+  // Modo desnudo: el iframe del constructor de niveles (?constructor=1) o ?desnudo=1. Solo el lienzo y el juego, como el
+  // index.html de antes: ni interfaz ni director (ui/ui.js no hace nada y la capa #ui queda oculta).
+  window.DESNUDO = /[?&](constructor|desnudo)=1(&|$)/.test(location.search);
+  if (window.DESNUDO) document.documentElement.classList.add("desnudo");
+</script>
+<!-- Fuentes de la interfaz: Bungee (títulos) y Rubik (texto, y títulos en ruso). Chino e hindi las pide I18N.cargarFuentes()
+     al elegir el idioma (ZCOOL QingKe HuangYou + Noto Sans SC; Baloo 2). No bloquean el primer pintado: la hoja se pide con
+     media="print" y pasa a "all" al cargar (display=swap); sin red quedan las del sistema (montaje.css). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800;900&display=swap"></noscript>
+<link rel="stylesheet" href="ui/kit.css">
+<link rel="stylesheet" href="ui/montaje.css">
+<!-- la interfaz nueva (ui/nueva/, contrato en ui/nueva/CONTRATO.md): fuentes aprobadas y una hoja por pantalla -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Russo+One&family=Rajdhani:wght@700&family=ZCOOL+QingKe+HuangYou&display=swap">
+<link rel="stylesheet" href="ui/nueva/base.css">
+<link rel="stylesheet" href="ui/nueva/bienvenida.css">
+<link rel="stylesheet" href="ui/nueva/aventura.css">
+<link rel="stylesheet" href="ui/nueva/opciones.css">
+<link rel="stylesheet" href="ui/nueva/ranking.css">
+<link rel="stylesheet" href="ui/nueva/hud.css">
+<link rel="stylesheet" href="ui/nueva/pausa.css">
+<link rel="stylesheet" href="ui/nueva/finronda.css">
+<link rel="stylesheet" href="ui/nueva/subida.css">
+<link rel="stylesheet" href="ui/nueva/sinvidas.css">
+<link rel="stylesheet" href="ui/nueva/confirmar.css">
+<link rel="stylesheet" href="ui/nueva/practicafin.css">
+<link rel="stylesheet" href="ui/nueva/como.css">
+<link rel="stylesheet" href="ui/nueva/vistazo.css">
+<link rel="stylesheet" href="ui/nueva/idioma.css">
+<link rel="stylesheet" href="ui/nueva/puntero.css">
+<style>
+  /* Rama «edificio»: eres el gancho de una grúa que arma un edificio. El lienzo y la interfaz miden 720 × 1280 u. */
+  :root { --fondo: #0b0d12; --lienzo: #ffffff; color-scheme: dark; }
+  html { box-sizing: border-box; height: 100%; background: var(--fondo); overflow: hidden; overscroll-behavior: none; }
+  /* fuera de la partida se puede ampliar con dos dedos; en partida (html.mo-partida, lo pone ui/ui.js) y en el modo desnudo
+     el cuerpo no deja ningún gesto: cada toque es el botón del juego */
+  body { height: 100%; margin: 0; background: var(--fondo); overflow: hidden; overscroll-behavior: none; display: grid; place-items: center;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  html.mo-partida body, html.desnudo body { touch-action: none; }
+  #juego { display: block; background: var(--lienzo); touch-action: none; outline: none; }
+</style>
+</head>
+<body>
+<div id="escena">
+  <!-- el lienzo es el único botón del juego: role="application" deja pasar Espacio e Intro al juego con lector de pantalla;
+       ui/ui.js traduce su nombre (hud.boton) y su descripción (hud.lienzo) -->
+  <canvas id="juego" tabindex="0" role="application" aria-label="Botón de la grúa: mantén para subir, suelta para bajar, toca para cambiar de columna" aria-describedby="mo-lienzo-desc"></canvas>
+  <!-- el escenario de la interfaz (ui/ui.js lo llena con los componentes del kit) -->
+  <div id="ui" class="ui" data-seccion="easy"></div>
+</div>
+<p id="mo-lienzo-desc" hidden>La grúa, los bloques colgados y el hueco del edificio</p>
+<script src="formas.js"></script>
+<script src="niveles.js"></script>
+<script src="niveles-muyfacil.js"></script>
+<script src="niveles-normal.js"></script>
+<script src="niveles-dificil.js"></script>
+<script src="niveles-leyenda.js"></script>
+<script src="soluciones.js"></script>
+<script src="primeros-pasos.js"></script>
+<script src="juego.js"></script>
+<script src="pintor.js"></script>
+<script src="sonido.js"></script>
+<script src="musica.js"></script>
+<script src="i18n.js"></script>
+<script src="progreso.js"></script>
+<!-- ranking en tiempo real fuera de claude.ai: configuración pública de Firebase (proyecto headache-ball-ranking, #88) -->
+<script src="ranking-config.js"></script>
+<script src="ranking.js"></script>
+<script>
+  // sin la retícula (capa 1); en el computador se prende y apaga con la tecla 1
+  if (window.JUEGO) JUEGO.st.capas[1] = false;
+  // Ranking mundial: cuando el servidor de ../ranking-servidor esté desplegado, poner aquí su URL. Sin ella, ranking local.
+  // if (window.RANKING) RANKING.remoto = { url: "https://…/api/ranking" };
+  // En el constructor (modo desnudo) el juego va como el de antes: sin música y con el plazo normal, aunque el jugador haya
+  // guardado otro en Ajustes (progreso.js lo aplica al cargar).
+  if (window.DESNUDO) {
+    if (window.MUSICA) { MUSICA.auto = false; MUSICA.parar(0); }
+    if (window.JUEGO && JUEGO.ajustes) { JUEGO.ajustes.plazo = 1; JUEGO.ajustes.velocidad = 1; }
+  }
+</script>
+<script src="ui/nueva/base.js"></script>
+<script src="ui/nueva/bienvenida.js"></script>
+<script src="ui/nueva/aventura.js"></script>
+<script src="ui/nueva/opciones.js"></script>
+<script src="ui/nueva/ranking.js"></script>
+<script src="ui/nueva/hud.js"></script>
+<script src="ui/nueva/pausa.js"></script>
+<script src="ui/nueva/finronda.js"></script>
+<script src="ui/nueva/subida.js"></script>
+<script src="ui/nueva/sinvidas.js"></script>
+<script src="ui/nueva/confirmar.js"></script>
+<script src="ui/nueva/practicafin.js"></script>
+<script src="ui/nueva/como.js"></script>
+<script src="ui/nueva/vistazo.js"></script>
+<script src="ui/nueva/idioma.js"></script>
+<script src="ui/nueva/puntero.js"></script>
+<script src="ui/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* ui/nueva/puntero.css · Headache Ball · el puntero del juego (pedido del usuario, 29 nov 2026: «hay que diseñar un puntero o lo
+   que haga sus veces, con el lore del juego»). Eres el gancho de una grúa, así que:
+   · con ratón, fuera de la partida: la flecha de obra, amarilla con filo de tinta; sobre lo que se puede pulsar, la misma flecha
+     con su aro de señal a trazos en la punta;
+   · en la partida, sobre el lienzo: el gancho con su motón (el cable sube por arriba);
+   · con el dedo (no hay puntero): cada toque fuera del lienzo deja un aro de obra, amarillo y tinta, que se abre y se apaga
+     (ui/nueva/puntero.js). Sin movimiento, no sale.
+   Los cursores van en línea (SVG de 32 × 32) para no pedir archivos. */
+html, body, #escena, #ui, #juego { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3 L4 25.5 L10 20.2 L14.3 29.2 L18.8 27.1 L14.6 18.3 L22.8 18 Z' fill='%23FFD753' stroke='%23191C41' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 9 L6.6 19.6 L9.4 17.1 Z' fill='%23FFF3B8'/%3E%3C/svg%3E") 4 3, auto; }
+#ui :is(button, [data-accion], [data-mirar], label, summary, a, select, [role="tab"], [role="radio"], [role="switch"], input[type="range"], input[type="checkbox"]) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='9' r='7.6' fill='none' stroke='%23191C41' stroke-width='4.6'/%3E%3Ccircle cx='10' cy='9' r='7.6' fill='none' stroke='%23FFD753' stroke-width='2.2' stroke-dasharray='5 3.2'/%3E%3Cpath d='M10 9 L10 27 L14.8 22.8 L18.2 30 L21.8 28.3 L18.4 21.3 L25 21 Z' fill='%23FFD753' stroke='%23191C41' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 10 9, pointer !important; }
+#ui :is(button:disabled, [aria-disabled="true"]) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3 L4 25.5 L10 20.2 L14.3 29.2 L18.8 27.1 L14.6 18.3 L22.8 18 Z' fill='%23FFD753' stroke='%23191C41' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M6.6 9 L6.6 19.6 L9.4 17.1 Z' fill='%23FFF3B8'/%3E%3C/svg%3E") 4 3, default !important; }
+html.mo-partida #juego { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 V5' stroke='%23191C41' stroke-width='2.4'/%3E%3Crect x='10' y='4' width='12' height='9' rx='2.2' fill='%23FFD753' stroke='%23191C41' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='8.5' r='1.7' fill='%23191C41'/%3E%3Cpath d='M16 13 V17.5 C22.5 17.5 24.5 22.5 22.5 26 C20.2 30 13.2 29.8 11 25.5' fill='none' stroke='%23191C41' stroke-width='6.4' stroke-linecap='round'/%3E%3Cpath d='M16 13 V17.5 C22.5 17.5 24.5 22.5 22.5 26 C20.2 30 13.2 29.8 11 25.5' fill='none' stroke='%23FFD753' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, crosshair; }
+
+/* el toque: un aro de obra que se abre donde cayó el dedo (o el clic) */
+.nv-toque { position: fixed; z-index: 2147483000; left: 0; top: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(#FFD753 0 22.5deg, #191C41 22.5deg 45deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 56%, #000 58% 70%, transparent 72%); mask: radial-gradient(circle, transparent 0 56%, #000 58% 70%, transparent 72%);
+  animation: nv-toque 380ms cubic-bezier(.2, .7, .3, 1) both; }
+.nv-toque::after { content: ""; position: absolute; inset: 0; }
+@keyframes nv-toque { from { opacity: .95; transform: scale(.25) rotate(0deg); } 60% { opacity: .8; } to { opacity: 0; transform: scale(1.15) rotate(40deg); } }
+@media (prefers-reduced-motion: reduce) { .nv-toque { display: none; } }

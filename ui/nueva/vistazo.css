@@ -1,0 +1,88 @@
+/* ui/nueva/vistazo.css · Headache Ball · la entrada de cada nivel (capa «vistazo», ui/nueva/vistazo.js). Durante el recorrido
+   del mapa la capa es transparente (se ve el juego y el HUD, con el ojito encendido) y solo coge los toques; el fundido a tinta
+   es el de los cortes sin movimiento. Después, en Muy fácil, Fácil y Normal, el plano de la pausa (sus reglas, en pausa.css,
+   valen para .nv-pausa y .nv-vistazo) y el botón de jugar en el sitio y con la forma de la fila nítida de la pausa. */
+
+#ui .nv-vistazo {
+  --nv-sombra-sol: 4px 8px 0 rgba(25, 28, 65, .07), 10px 18px 30px rgba(25, 28, 65, .14);
+  --nv-bisel: inset 0 4px 0 rgba(255, 255, 255, .10), inset 0 -5px 0 rgba(0, 0, 0, .28);
+  z-index: 6;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#ui .nv-vistazo .nv-vz-fundido {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #191C41;
+  opacity: 0;
+  pointer-events: none;
+}
+#ui .nv-vistazo .nv-vz-plano { position: absolute; inset: 0; }
+#ui .nv-vistazo .nv-vz-plano[hidden] { display: none; }
+
+/* el plano entra con un fundido y baja un poco (como el de la pausa, que ya está quieto) */
+#ui .nv-vistazo.is-plano .nv-pausa-velo,
+#ui .nv-vistazo.is-plano .nv-pausa-contraluz { animation: nv-vz-entra .25s ease-out both; }
+#ui .nv-vistazo.is-plano .nv-plano { animation: nv-vz-baja .35s cubic-bezier(.2, .8, .3, 1) both; }
+#ui .nv-vistazo.is-plano .nv-vz-jugar { animation: nv-vz-sube .35s cubic-bezier(.2, .8, .3, 1) .08s both; }
+@keyframes nv-vz-entra { from { opacity: 0; } }
+@keyframes nv-vz-baja { from { opacity: 0; transform: translateY(-24px); } }
+@keyframes nv-vz-sube { from { opacity: 0; transform: translateY(40px); } }
+
+/* jugar: la fila nítida de la pausa (tinta, bisel, sombra de sol y la franja de peligro al pie), con el triángulo grande */
+#ui .nv-vistazo .nv-vz-jugar {
+  position: absolute;
+  z-index: 2;
+  left: 176px;
+  top: 1048px;
+  width: 504px;
+  height: 120px;
+  margin: 0;
+  padding: 0 0 14px;
+  border: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, #191C41 0 10px, #FFD753 10px 20px) left bottom / 100% 14px no-repeat, #191C41;
+  color: #EEF5FC;
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+#ui .nv-vistazo .nv-vz-jugar .nv-ico { display: block; width: 60px; height: 60px; color: #FFD753; }
+/* repetir la animación del plano (29 nov 2026), a la izquierda de jugar: la misma cápsula, cuadrada y a media luz */
+#ui .nv-vistazo .nv-vz-repetir {
+  position: absolute; z-index: 2; left: 40px; top: 1048px; width: 120px; height: 120px; margin: 0; padding: 0; border: 0; border-radius: 14px;
+  display: grid; place-items: center; background: rgba(25, 28, 65, .82); color: #EEF5FC;
+  box-shadow: var(--nv-bisel), var(--nv-sombra-sol); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+#ui .nv-vistazo .nv-vz-repetir .nv-ico { display: block; width: 54px; height: 54px; }
+#ui .nv-vistazo .nv-vz-repetir:is(.is-presionado, :active) { transform: translateY(3px); box-shadow: var(--nv-bisel); }
+#ui .nv-vistazo .nv-vz-repetir:focus-visible { outline: none; box-shadow: inset 0 0 0 5px #FFFFFF, inset 0 0 0 9px #191C41, var(--nv-sombra-sol); }
+@media (hover: hover) { #ui .nv-vistazo .nv-vz-repetir:hover { background: #191C41; color: #FFD753; } }
+#ui .nv-vistazo.is-plano .nv-vz-repetir { animation: nv-vz-sube .35s cubic-bezier(.2, .8, .3, 1) .08s both; }
+#ui .nv-vistazo .nv-vz-jugar:is(.is-presionado, :active) { transform: translateY(3px); box-shadow: var(--nv-bisel); }
+#ui .nv-vistazo .nv-vz-jugar:focus-visible { outline: none; box-shadow: inset 0 0 0 5px #FFFFFF, inset 0 0 0 9px #191C41, var(--nv-sombra-sol); }
+
+/* sin movimiento: nada entra animado (los cortes con fundido los pinta vistazo.js) */
+#ui .nv-vistazo.is-quieta *,
+#ui.acc-sin-movimiento .nv-vistazo * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #ui .nv-vistazo * { animation: none !important; transition: none !important; }
+}
+
+/* con el plano a la vista no hay texto (#44): los avisos de ui.js quedan para el lector de pantalla */
+#ui:has(> .nv-vistazo.is-plano) > .mo-avisos {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

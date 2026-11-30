@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Emblema del juego: motón de grúa sosteniendo bloque naranja con franja de seguridad -->
+
+  <!-- Destellos anime laterales -->
+  <path d="M108 164 L116 184 L136 192 L116 200 L108 220 L100 200 L80 192 L100 184 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M404 134 L411 151 L428 158 L411 165 L404 182 L397 165 L380 158 L397 151 Z"
+        fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Cable superior -->
+  <rect x="247" y="4" width="18" height="44" rx="4"
+        fill="#8E94B8" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="250" y="6" width="5" height="38" fill="#D5D9F0"/>
+  <rect x="258" y="6" width="5" height="38" fill="#5A6090"/>
+
+  <!-- Eslingas hacia el bloque -->
+  <line x1="256" y1="226" x2="162" y2="288" stroke="#14162E" stroke-width="14" stroke-linecap="round"/>
+  <line x1="256" y1="226" x2="162" y2="288" stroke="#8E94B8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="256" y1="226" x2="342" y2="288" stroke="#14162E" stroke-width="14" stroke-linecap="round"/>
+  <line x1="256" y1="226" x2="342" y2="288" stroke="#8E94B8" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Gancho de acero -->
+  <rect x="242" y="150" width="28" height="16" rx="4"
+        fill="#8E94B8" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="246" y="153" width="8" height="10" fill="#D5D9F0"/>
+  <path d="M256 166 V180 C256 184 224 188 224 210 C224 228 240 240 260 238 C278 236 290 223 290 208"
+        fill="none" stroke="#14162E" stroke-width="30" stroke-linecap="round"/>
+  <path d="M256 166 V180 C256 184 224 188 224 210 C224 228 240 240 260 238 C278 236 290 223 290 208"
+        fill="none" stroke="#8E94B8" stroke-width="17" stroke-linecap="round"/>
+  <path d="M253 168 V179 C253 183 221 188 221 210 C221 224 231 234 244 237"
+        fill="none" stroke="#D5D9F0" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Motón amarillo (cuerpo con chaflán) -->
+  <path d="M204 42 H308 L324 58 V136 L308 152 H204 L188 136 V58 Z"
+        fill="#FFD81F" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Luz arriba izquierda y sombra derecha -->
+  <path d="M206 46 H305 L312 53 H208 L194 67 V133 L192 131 V60 Z" fill="#FFFDF6" fill-opacity="0.5"/>
+  <path d="M312 52 L320 60 V134 L306 148 H292 L310 130 V58 Z" fill="#FF7F11" fill-opacity="0.45"/>
+  <!-- Franja inferior del motón -->
+  <line x1="190" y1="126" x2="322" y2="126" stroke="#14162E" stroke-width="5"/>
+  <polygon points="210,150 226,126 242,126 226,150" fill="#14162E"/>
+  <polygon points="302,150 286,126 270,126 286,150" fill="#14162E"/>
+  <!-- Remaches del motón -->
+  <circle cx="206" cy="60" r="5" fill="#D5D9F0" stroke="#14162E" stroke-width="3.5"/>
+  <circle cx="306" cy="60" r="5" fill="#D5D9F0" stroke="#14162E" stroke-width="3.5"/>
+  <circle cx="206" cy="112" r="5" fill="#D5D9F0" stroke="#14162E" stroke-width="3.5"/>
+  <circle cx="306" cy="112" r="5" fill="#D5D9F0" stroke="#14162E" stroke-width="3.5"/>
+  <!-- Polea central -->
+  <circle cx="256" cy="87" r="32" fill="#8E94B8" stroke="#14162E" stroke-width="6"/>
+  <path d="M233 73 A26 26 0 0 1 273 65" fill="none" stroke="#D5D9F0" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="256" cy="87" r="19" fill="#5A6090" stroke="#14162E" stroke-width="5"/>
+  <circle cx="256" cy="87" r="9" fill="#D5D9F0" stroke="#14162E" stroke-width="4.5"/>
+
+  <!-- Bloque naranja en falso 3D -->
+  <g transform="rotate(-2.5 256 382)">
+    <!-- Cara superior (luz) -->
+    <polygon points="104,296 130,270 408,270 382,296"
+             fill="#FFC46E" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Cara derecha (sombra) -->
+    <polygon points="382,296 408,270 408,452 382,478"
+             fill="#A8420A" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Franja de seguridad en cara derecha -->
+    <polygon points="382,424 408,398 408,452 382,478"
+             fill="#C98A00" stroke="#14162E" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="382,456 408,430 408,452 382,478" fill="#14162E"/>
+
+    <!-- Cara frontal (naranja base) -->
+    <rect x="104" y="296" width="278" height="182" rx="3"
+          fill="#FF7F11" stroke="#14162E" stroke-width="8" stroke-linejoin="round"/>
+    <!-- Brillo diagonal plano de esmalte (cel shading) -->
+    <polygon points="122,302 184,302 136,416 112,416" fill="#FFC46E" fill-opacity="0.65"/>
+    <polygon points="200,302 224,302 176,416 152,416" fill="#FFC46E" fill-opacity="0.45"/>
+    <!-- Borde superior iluminado y borde derecho sombreado -->
+    <rect x="108" y="300" width="270" height="8" fill="#FFC46E"/>
+    <rect x="366" y="300" width="12" height="124" fill="#A8420A" fill-opacity="0.45"/>
+
+    <!-- Cuatro agujeros de amarre -->
+    <g>
+      <circle cx="176" cy="342" r="9.5" fill="#FFC46E"/>
+      <circle cx="175" cy="340" r="8.5" fill="#A8420A"/>
+      <circle cx="308" cy="342" r="9.5" fill="#FFC46E"/>
+      <circle cx="307" cy="340" r="8.5" fill="#A8420A"/>
+      <circle cx="176" cy="390" r="9.5" fill="#FFC46E"/>
+      <circle cx="175" cy="388" r="8.5" fill="#A8420A"/>
+      <circle cx="308" cy="390" r="9.5" fill="#FFC46E"/>
+      <circle cx="307" cy="388" r="8.5" fill="#A8420A"/>
+    </g>
+
+    <!-- Franja de seguridad inferior (amarillo #FFD81F + tinta #14162E a 45°) -->
+    <rect x="104" y="424" width="278" height="54"
+          fill="#FFD81F" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="#14162E">
+      <polygon points="108,475 138,427 162,427 132,475"/>
+      <polygon points="158,475 188,427 212,427 182,475"/>
+      <polygon points="208,475 238,427 262,427 232,475"/>
+      <polygon points="258,475 288,427 312,427 282,475"/>
+      <polygon points="308,475 338,427 362,427 332,475"/>
+      <polygon points="358,475 381,437 381,475"/>
+    </g>
+    <rect x="104" y="424" width="278" height="54" fill="none" stroke="#14162E" stroke-width="7" stroke-linejoin="round"/>
+  </g>
+</svg>

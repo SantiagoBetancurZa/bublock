@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32">
+  <!-- Mosaico enlosable en horizontal (y también vertical) de franjas de seguridad 45° -->
+  <defs>
+    <clipPath id="clip-franja">
+      <rect x="0" y="0" width="64" height="32"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="64" height="32" fill="#FFD81F"/>
+  <g clip-path="url(#clip-franja)" fill="#14162E">
+    <polygon points="-32,32 0,0 16,0 -16,32"/>
+    <polygon points="0,32 32,0 48,0 16,32"/>
+    <polygon points="32,32 64,0 80,0 48,32"/>
+    <polygon points="64,32 96,0 112,0 80,32"/>
+  </g>
+</svg>

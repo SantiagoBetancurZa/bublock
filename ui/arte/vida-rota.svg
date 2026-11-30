@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Vida rota: casco de obra partido en dos con esquirlas -->
+
+  <!-- Mitad izquierda caída hacia la izquierda -->
+  <g transform="rotate(-10 42 74)">
+    <path d="M20 78 C20 46 38 28 60 28 L55 46 L63 58 L54 70 L60 78 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M26 70 C28 50 38 38 50 34 C44 46 40 58 40 70 Z" fill="#FFFDF6" fill-opacity="0.6"/>
+    <path d="M12 76 H60 L58 88 H16 C12 88 10 82 12 76 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="16" y="81" width="40" height="4" fill="#FF7F11" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Mitad derecha caída hacia la derecha -->
+  <g transform="rotate(11 86 74)">
+    <path d="M70 28 C92 28 108 46 108 78 H68 L62 70 L71 58 L63 46 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 38 C100 48 104 60 104 74 H88 C90 60 90 48 86 35 Z" fill="#FF7F11" fill-opacity="0.45"/>
+    <path d="M68 76 H116 C118 82 116 88 112 88 H70 Z"
+          fill="#FFE44D" stroke="#14162E" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="72" y="81" width="40" height="4" fill="#FF7F11" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Esquirlas del impacto arriba -->
+  <polygon points="62,14 68,24 58,26" fill="#FFE44D" stroke="#14162E" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="44,18 50,24 41,28" fill="#FF4D3D" stroke="#14162E" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="84,18 89,26 78,24" fill="#FF4D3D" stroke="#14162E" stroke-width="3" stroke-linejoin="round"/>
+</svg>
