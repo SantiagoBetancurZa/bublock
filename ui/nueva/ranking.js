@@ -28,7 +28,8 @@
   ];
   const VISIBLES = 6; // filas a la vista; tu fila fija sale si vas más abajo
   // lo que sobrevive al rehacer la pantalla (cambiar de pestaña la rehace): desde qué pestaña se giró, para animar la pila
-  const S = { giro: null, volver: undefined, animar: null, reloj: 0, rueda: 0 };
+  const S = { giro: null, volver: undefined, animar: null, reloj: 0, rueda: 0, sigue: null, autoDe: null };
+  const AUTO_S = 7; // segundos antes de entrar sola a la sección siguiente (como en el fin de ronda)
 
   const puesto = (i, giro, n) => (i - giro + n) % n;
   function estiloPuesto(k) {
@@ -142,6 +143,7 @@
       return `<div class="nv-pantalla nv-ranking" data-ui>
         ${FONDO}
         ${N.botonVolver(h)}
+        ${(S.sigue = N.sigueDe ? N.sigueDe(h) : null) ? N.botonSigue(h, S.sigue) : ""}
         <div class="nv-rk-masas">
           <div class="nv-rk-pila" role="tablist" aria-label="${esc(t("ranking.titulo"))}">${pila}</div>
           <div class="nv-rk-tabla${S.animar ? " cambia" : ""}" role="tabpanel" id="nv-rk-panel" aria-labelledby="nv-rk-tab-${P[giro]}">${htmlTabla(h, h.tablaRanking())}</div>
@@ -190,6 +192,31 @@
       };
       addEventListener("keydown", alTecla);
       quitar.push(() => removeEventListener("keydown", alTecla));
+      // #102: tras subir el puntaje de una ronda, el ranking ofrece la sección siguiente arriba a la derecha y, si no se
+      // toca nada, entra sola a los AUTO_S segundos (una sola vez por ronda; cambiar de pestaña no la reinicia)
+      const bs = el.querySelector(".nv-sigue");
+      if (bs) {
+        const id = S.sigue, auto = S.autoDe !== h.E.fin;
+        S.autoDe = h.E.fin;
+        let vivo = auto;
+        const t0 = performance.now() + 1500; // primero se ve la tabla
+        if (!vivo) bs.classList.add("is-quieto");
+        const parar = (e) => {
+          if (!vivo || (e && e.target && e.target.closest && e.target.closest(".nv-sigue"))) return;
+          vivo = false; bs.classList.add("is-quieto");
+        };
+        const reloj = setInterval(() => {
+          if (!vivo) return;
+          if (h.E.pantalla !== "ranking" || !el.isConnected) { vivo = false; return; }
+          if (h.E.capa || h.ocupado()) return;
+          const resta = 1 - (performance.now() - t0) / (AUTO_S * 1000);
+          bs.style.setProperty("--resta", Math.max(0, Math.min(1, resta)).toFixed(3));
+          if (resta <= 0) { vivo = false; h.sonar("pulsar"); h.accion("seccion-siguiente", id); }
+        }, 100);
+        for (const ev of ["pointerdown", "wheel"]) el.addEventListener(ev, parar, { passive: true });
+        addEventListener("keydown", parar);
+        quitar.push(() => { clearInterval(reloj); removeEventListener("keydown", parar); });
+      }
       return () => quitar.forEach((f) => f());
     },
     // datos nuevos de RANKING para la pestaña puesta: solo cambia la tabla (la lista conserva su desplazamiento)

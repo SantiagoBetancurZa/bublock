@@ -462,7 +462,12 @@
   // feliz, −1 = ‿ tranquilo). «ambos» vale para los dos; «izq» y «der» (el ojo de la izquierda o de la derecha en
   // pantalla) cambian lo suyo. mira: hacia dónde suele mirar; nervio: mira a saltos; marcas: rayitas amarillas o «?».
   // Se pasa de una a otra con suavidad (unos 150 ms).
-  const NEUTRA = Object.freeze({ cejaDy: 0, cejaAng: 0, cejaArco: 0, ojo: 1, pupila: 1, sup: 0, supAng: 0, inf: 0, cierre: 0, linea: 0 });
+  // #104 (30 nov 2026): veinte expresiones más. Además de lo de antes, cada ojo puede llevar: brillo (tamaño del brillo de
+  // la pupila) y brillo2 (un segundo brillo: ojos húmedos), junta (las pupilas se acercan), agua (el borde de abajo, mojado),
+  // rubor y ojera (bajo el ojo), tiembla (toda la cara) y cejaTiembla. Por emoción: pupila ("corazon", "estrella",
+  // "espiral": la forma de la pupila) y cerrado ("equis", "apretado": cómo se ve el ojo cerrado; si no, el arco de linea).
+  const NEUTRA = Object.freeze({ cejaDy: 0, cejaAng: 0, cejaArco: 0, ojo: 1, pupila: 1, sup: 0, supAng: 0, inf: 0, cierre: 0, linea: 0,
+    brillo: 1, brillo2: 0, junta: 0, agua: 0, rubor: 0, ojera: 0, tiembla: 0, cejaTiembla: 0 });
   const EMOCIONES = {
     neutra: {},
     curiosidad: { ambos: { cejaDy: -3, cejaAng: -4, cejaArco: 2, ojo: 1.05 }, der: { cejaDy: -5, cejaArco: 3 }, mira: [6, -3] },
@@ -477,37 +482,119 @@
     miedo: { ambos: { cejaDy: -6, cejaAng: -16, cejaArco: 2, ojo: 1.1, pupila: 0.6 }, nervio: true, marcas: [{ t: "chispa", lado: -1, alto: "arriba" }] },
     confusion: { izq: { cejaDy: 3, cejaAng: 12, cejaArco: -1, sup: 0.18, supAng: 0.15 }, der: { cejaDy: -7, cejaAng: -8, cejaArco: 4 },
       mira: [-4, -5], marcas: [{ t: "pregunta" }] },
+    // ---- las veinte de #104 ----
+    guino: { izq: { cierre: 1, linea: 1, cejaDy: 2, cejaAng: 6, cejaArco: 1 }, der: { cejaDy: -7, cejaAng: -6, cejaArco: 4, ojo: 1.06, brillo: 1.3 }, mira: [4, -1],
+      marcas: [{ t: "destello", lado: -1 }] },
+    amor: { ambos: { cejaDy: -6, cejaAng: -8, cejaArco: 4, ojo: 1.12, rubor: 1, brillo: 1.2 }, pupila: "corazon", mira: [0, 0], marcas: [{ t: "corazones" }] },
+    asombro: { ambos: { cejaDy: -9, cejaAng: -5, cejaArco: 5, ojo: 1.18, brillo: 1.2 }, pupila: "estrella", mira: [0, -1],
+      marcas: [{ t: "destello", lado: -1 }, { t: "destello", lado: 1 }] },
+    mareo: { ambos: { cejaDy: -2, cejaAng: -10, cejaArco: 1, ojo: 1.08, cejaTiembla: 1 }, izq: { cejaAng: 9 }, pupila: "espiral", mira: [0, 0], marcas: [{ t: "orbita" }] },
+    sueno: { ambos: { cejaDy: 3, cejaAng: -6, cejaArco: -1, sup: 0.62, supAng: -0.05, ojera: 0.85, pupila: 0.95 }, mira: [1, 4], marcas: [{ t: "burbujas" }] },
+    aburrimiento: { ambos: { cejaDy: 4, cejaAng: 0, cejaArco: -3, sup: 0.46, inf: 0.08, ojera: 0.4 }, mira: [7, 1] },
+    picardia: { ambos: { sup: 0.38, inf: 0.14, supAng: 0.12 }, izq: { cejaDy: 3, cejaAng: 10, cejaArco: -1 }, der: { cejaDy: -8, cejaAng: -10, cejaArco: 4 }, mira: [7, 0],
+      marcas: [{ t: "destello", lado: 1 }] },
+    sospecha: { ambos: { cejaDy: 6, cejaAng: 8, cejaArco: -3, sup: 0.44, inf: 0.34 }, mira: [-8, 0] },
+    verguenza: { ambos: { cejaDy: -3, cejaAng: -16, cejaArco: 1, sup: 0.2, rubor: 1, pupila: 0.9 }, mira: [-5, 5], marcas: [{ t: "sudor", lado: 1 }] },
+    llanto: { ambos: { cejaDy: -3, cejaAng: -20, cejaArco: 2, cierre: 1, linea: 0.3, rubor: 0.5 }, marcas: [{ t: "lagrima", lado: -1 }, { t: "lagrima", lado: 1 }] },
+    nervios: { ambos: { cejaDy: -4, cejaAng: -12, cejaArco: 1, ojo: 1.05, pupila: 0.8, cejaTiembla: 0.6, tiembla: 0.4 }, nervio: true, marcas: [{ t: "sudor", lado: 1 }] },
+    furia: { ambos: { cejaDy: 7, cejaAng: 30, cejaArco: -4, sup: 0.42, supAng: 0.55, inf: 0.18, pupila: 0.7, ojo: 0.98, tiembla: 0.8 }, mira: [0, 1],
+      marcas: [{ t: "vena", lado: 1 }, { t: "vapor" }] },
+    orgullo: { ambos: { cejaDy: -4, cejaAng: 8, cejaArco: 3, cierre: 1, linea: -1 }, marcas: [{ t: "destello", lado: -1 }, { t: "destello", lado: 1 }] },
+    esfuerzo: { ambos: { cejaDy: 5, cejaAng: 20, cejaArco: -3, cierre: 1, linea: 0, tiembla: 0.5, rubor: 0.4 }, cerrado: "apretado",
+      marcas: [{ t: "sudor", lado: -1 }, { t: "sudor", lado: 1 }] },
+    alivio: { ambos: { cejaDy: -5, cejaAng: -12, cejaArco: 3, cierre: 1, linea: -1 }, marcas: [{ t: "soplo" }] },
+    ternura: { ambos: { cejaDy: -5, cejaAng: -18, cejaArco: 3, ojo: 1.16, pupila: 1.22, brillo: 1.7, brillo2: 1, agua: 1, inf: 0.06 }, mira: [0, -2] },
+    concentracion: { ambos: { cejaDy: 5, cejaAng: 14, cejaArco: -3, sup: 0.22, inf: 0.26, pupila: 0.82 }, izq: { inf: 0.36 }, mira: [0, 2] },
+    panico: { ambos: { cejaDy: -10, cejaAng: -20, cejaArco: 3, ojo: 1.2, pupila: 0.42, brillo: 0.7, tiembla: 1, cejaTiembla: 1 }, nervio: true,
+      marcas: [{ t: "rayos" }, { t: "sudor", lado: -1 }] },
+    fastidio: { ambos: { sup: 0.4, cejaDy: 4, cejaArco: -2 }, izq: { cejaAng: 16 }, der: { cejaAng: 2, cejaDy: 1 }, mira: [3, -7] },
+    noqueado: { ambos: { cejaDy: -2, cejaAng: -14, cejaArco: 0, cierre: 1, linea: 0 }, cerrado: "equis", marcas: [{ t: "orbita" }] },
   };
-  const emo = { nombre: "neutra", izq: { ...NEUTRA }, der: { ...NEUTRA }, marcas: {}, fija: null, breve: null, ult: 0 };
+  const emo = { nombre: "neutra", izq: { ...NEUTRA }, der: { ...NEUTRA }, marcas: {}, fija: null, breve: null, ult: 0, forma: null, formaVieja: null, formaT: 0, cerrado: null };
   const ladoEmo = (e, lado) => ({ ...NEUTRA, ...(e.ambos || {}), ...((lado < 0 ? e.izq : e.der) || {}) });
   const claveMarca = (m) => `${m.t}:${m.lado || 0}:${m.alto || ""}`;
   function breve(nombre, ms) { emo.breve = { nombre, hasta: performance.now() + ms }; }
   // en la partida: lo que pasa manda un momento (breve) y si no, el estado
+  // en la partida: lo que pasa manda un momento (breve) y si no, el estado. VIDA lleva la cuenta de lo reciente.
+  const VIDA = { espera0: 0, pausa0: 0, gesto0: 0, perdio: -1e9, gana: "alegria", roces: [], rebotes: [], carriles: [], uniones: 0, caia: 0 };
+  const recientes = (l, ms, ahora) => { while (l.length && ahora - l[0] > ms) l.shift(); return l.length; };
+  // ¿ya llevas la figura entera? (J.tengo() recorre la figura: se pregunta cuatro veces por segundo, no en cada cuadro)
+  const LISTA = { t: -1e9, v: false };
+  function figuraLista(ahora) {
+    if (ahora - LISTA.t > 250) { LISTA.t = ahora; const g = typeof J.tengo === "function" ? J.tengo() : null; LISTA.v = !!(g && g.total && g.tengo && g.tengo.length >= g.total); }
+    return LISTA.v;
+  }
   function emocionDelJuego() {
-    const p = J.partida;
-    if (J.pausado) return "calma";
-    if (p.estado === "ganado") return "alegria";
-    if (p.estado === "perdido") return p.causa === "plazo" ? "enojo" : "tristeza";
-    if (p.estado === "espera") return "curiosidad";
+    const p = J.partida, ahora = performance.now();
+    if (J.pausado) return ahora - VIDA.pausa0 > 9000 ? "sueno" : "calma";
+    if (p.estado === "ganado") return VIDA.gana;
+    if (p.estado === "perdido") return p.causa === "plazo" ? "llanto" : "noqueado";
+    if (p.estado === "espera") { // recién perdió: pide cariño; si tardas mucho en empezar, se aburre
+      if (!VIDA.espera0) VIDA.espera0 = ahora;
+      return ahora - VIDA.perdio < 4500 ? "ternura" : ahora - VIDA.espera0 > 14000 ? "aburrimiento" : "curiosidad";
+    }
     const t = typeof J.tiempo === "function" ? J.tiempo() : 0;
-    if (t > 0 && J.masas.some((m) => m.vista && !m.fusionada && m.reloj / t < 0.3)) return "miedo"; // se acaba el plazo
-    if (J.boton && J.boton.abajo) return "determinacion"; // subiendo con el botón apretado
+    let menor = 1;
+    if (t > 0) for (const m of J.masas) if (m.vista && !m.fusionada) menor = Math.min(menor, m.reloj / t);
+    // la caída: al aterrizar de una fuerte queda mareado; de una media, aliviado
+    const cae = typeof J.nivelCaida === "function" ? J.nivelCaida() : 0;
+    if (cae < VIDA.caia && cae === 0) breve(VIDA.caia >= 3 ? "mareo" : "alivio", VIDA.caia >= 3 ? 1700 : 1000);
+    VIDA.caia = cae;
+    if (cae >= 3 || menor < 0.12) return "panico";
+    if (menor < 0.3) return "miedo";
+    const lista = figuraLista(ahora);
+    if (J.boton && J.boton.abajo) {
+      VIDA.gesto0 = ahora;
+      if (lista) return "determinacion";
+      return ahora - J.boton.desde > 1500 || (J.pieza && J.pieza.length >= 5) ? "esfuerzo" : "determinacion";
+    }
+    if (cae === 2) return "nervios";
+    if (lista) return "concentracion";                 // con la figura completa, bajando a encajarla
+    if (menor < 0.5) return "nervios";
+    if (ahora - VIDA.gesto0 > 8000) return "aburrimiento";
     return "neutra";
   }
   if (typeof J.on === "function") {
+    const al = (...l) => l[Math.floor(Math.random() * l.length)];
     J.on("toque", () => breve("sorpresa", 900));        // un bloque te toca
-    J.on("roce", () => breve("duda", 1400));            // se soltó sin unirse
-    J.on("union", () => breve("alegria", 1300));        // quedó unido
-    J.on("carril", (d) => { if (d && d.rebote) breve("enojo", 900); }); // chocó con el borde
-    J.on("pista", () => breve("confusion", 1600));
-    J.on("empieza", () => breve("determinacion", 1200));
-    J.on("nivel", () => { emo.breve = null; });
+    J.on("roce", () => {                                // se soltó sin unirse: duda, luego fastidio, luego ya sospecha
+      const ahora = performance.now(); VIDA.roces.push(ahora);
+      const n = recientes(VIDA.roces, 9000, ahora);
+      breve(n >= 3 ? "sospecha" : n === 2 ? "fastidio" : "duda", 1500);
+    });
+    J.on("union", (d) => {                              // quedó unido
+      VIDA.uniones++;
+      const t = typeof J.tiempo === "function" ? J.tiempo() : 0, m = d && J.masas[d.i];
+      LISTA.t = -1e9;
+      if (figuraLista(performance.now())) return breve("orgullo", 1900);                       // la figura está completa
+      if (m && t > 0 && m.reloj / t < 0.3) return breve("alivio", 1500); // se le acababa el tiempo
+      if (d && d.tipo && d.tipo !== "caja") return breve("asombro", 1400); // una forma rara
+      breve(al("alegria", "alegria", "guino", "picardia"), 1300);
+    });
+    J.on("carril", (d) => {
+      const ahora = performance.now();
+      if (d && d.rebote) {                              // chocó con el borde: enojo; si insiste, furia
+        VIDA.rebotes.push(ahora);
+        return breve(recientes(VIDA.rebotes, 3000, ahora) >= 3 ? "furia" : "enojo", 1100);
+      }
+      VIDA.carriles.push(ahora);
+      if (recientes(VIDA.carriles, 2200, ahora) >= 6) breve("mareo", 1700); // de lado a lado sin parar
+    });
+    J.on("pista", (d) => breve(d && d.todo ? "verguenza" : "confusion", 1700)); // pidió la solución entera, o una pista
+    J.on("empieza", () => { VIDA.gesto0 = performance.now(); breve(Math.random() < 0.3 ? "guino" : "determinacion", 1100); });
+    J.on("nivel", () => { emo.breve = null; const a = performance.now(); Object.assign(VIDA, { espera0: a, gesto0: a, uniones: 0, caia: 0 }); VIDA.roces.length = VIDA.rebotes.length = VIDA.carriles.length = 0; });
+    J.on("ganado", () => { VIDA.gana = al("alegria", "alegria", "orgullo", "amor", "asombro"); });
+    J.on("perdido", () => { VIDA.perdio = VIDA.espera0 = performance.now(); });
+    J.on("pausa", (d) => { if (d && d.on) VIDA.pausa0 = performance.now(); });
+    J.on("hover", (d) => { if (d && d.tipo === "carga" && J.partida.estado === "juego" && !emo.breve) breve("sospecha", 1200); }); // el cursor encima: te mira de reojo
   }
   function moverEmocion(ahora) {
     const dt = Math.min(0.05, Math.max(0, (ahora - (emo.ult || ahora)) / 1000)); emo.ult = ahora;
     const nombre = emo.fija || (emo.breve && ahora < emo.breve.hasta ? emo.breve.nombre : RETRATO.pintando ? RETRATO.emocion : emocionDelJuego());
     if (nombre !== emo.nombre) { emo.nombre = nombre; mirada.hasta = Math.min(mirada.hasta, ahora + 90); } // mira enseguida a lo suyo
     const e = EMOCIONES[nombre] || {}, k = A.sinMovimiento ? 1 : 1 - Math.exp(-dt * 13);
+    if ((e.pupila || null) !== emo.forma) { emo.formaVieja = e.pupila ? null : emo.forma; emo.forma = e.pupila || null; emo.formaT = ahora; }
+    emo.cerrado = e.cerrado || null;
     for (const [lado, P] of [[-1, emo.izq], [1, emo.der]]) {
       const T = ladoEmo(e, lado);
       for (const c in T) P[c] += (T[c] - P[c]) * k;
@@ -528,8 +615,29 @@
     emocion(nombre, ms) { if (nombre && !EMOCIONES[nombre]) return false; if (ms) breve(nombre, ms); else emo.fija = nombre || null; return true; },
   }; // también para pruebas desde la consola
 
+  const CARMIN = "#E5354B", CELESTE = "#8FD3FF";
+  function corazon(x, y, r) { // un corazón centrado en (x, y)
+    ctx.beginPath(); ctx.moveTo(x, y + r * 0.95);
+    ctx.bezierCurveTo(x - r * 1.5, y - r * 0.1, x - r * 0.75, y - r * 1.15, x, y - r * 0.4);
+    ctx.bezierCurveTo(x + r * 0.75, y - r * 1.15, x + r * 1.5, y - r * 0.1, x, y + r * 0.95); ctx.closePath();
+  }
+  function estrellaN(x, y, r, n = 5, dentro = 0.45, giro = -Math.PI / 2) {
+    ctx.beginPath();
+    for (let i = 0; i < n * 2; i++) { const a = giro + (i * Math.PI) / n, rr = i % 2 ? r * dentro : r; ctx[i ? "lineTo" : "moveTo"](x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+    ctx.closePath();
+  }
+  function nube(bolas) { // una nubecita: el contorno de tinta por debajo y las bolas blancas encima, con su sombra
+    ctx.fillStyle = C.tinta; for (const [x, y, r] of bolas) { ctx.beginPath(); ctx.arc(x, y, r + 1.5 * grueso(), 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "#FFFFFF"; for (const [x, y, r] of bolas) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "rgba(143,160,200,.45)"; for (const [x, y, r] of bolas) { ctx.beginPath(); ctx.arc(x, y + r * 0.45, r * 0.62, 0.15 * Math.PI, 0.85 * Math.PI); ctx.fill(); }
+  }
+  function gota(x, y, r) { // una gota con la punta arriba
+    ctx.beginPath(); ctx.moveTo(x, y - r * 1.7);
+    ctx.bezierCurveTo(x + r * 0.2, y - r * 0.9, x + r, y - r * 0.3, x + r, y + r * 0.25);
+    ctx.arc(x, y + r * 0.25, r, 0, Math.PI); ctx.bezierCurveTo(x - r, y - r * 0.3, x - r * 0.2, y - r * 0.9, x, y - r * 1.7); ctx.closePath();
+  }
   function ojo(cx, cy, lado, P, c) {
-    const o = CARA.ojo, b = CARA.brillo, s = -lado, X = (x) => cx + s * x;
+    const o = CARA.ojo, b = CARA.brillo, s = -lado, X = (x) => cx + s * x, ahora = performance.now();
     const ri = (o.r - o.borde / 2) * P.ojo, fundido = acotar((P.cierre - 0.55) / 0.4, 0, 1);
     const top = Math.max(P.cierre, P.sup + (1 - P.sup) * c), ang = P.supAng * (1 - c) * (1 - P.cierre);
     const linea = o.borde * grueso();
@@ -540,11 +648,48 @@
       ctx.beginPath(); ctx.arc(cx, cy, ri, 0, Math.PI * 2); ctx.fill();
       ctx.save();
       ctx.clip(); // pupila y párpados quedan dentro del ojo
-      const pz = P.pupila * P.ojo, px = cx + mirada.x * P.ojo, py = cy + mirada.y * P.ojo;
-      ctx.fillStyle = C.tinta;
-      ctx.beginPath(); ctx.arc(px, py, CARA.pupila.r * pz, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = CARA.blanco;
-      ctx.beginPath(); ctx.arc(px + b.dx * pz, py + b.dy * pz, b.r * Math.max(0.8, pz), 0, Math.PI * 2); ctx.fill();
+      const forma = emo.forma || emo.formaVieja, uf = A.sinMovimiento ? 1 : acotar((ahora - emo.formaT) / 160, 0, 1);
+      const fa = !forma ? 0 : emo.forma ? uf : 1 - uf, salta = 1 + 0.25 * Math.sin(fa * Math.PI); // la pupila especial entra con un saltito y se va con fundido
+      const pz = P.pupila * P.ojo, pr = CARA.pupila.r * pz, quieta = 1 - 0.7 * fa; // la de forma casi no se mueve del centro
+      const px = cx + mirada.x * P.ojo * quieta - s * P.junta * 4.5;
+      // entre los párpados de la emoción (no los del parpadeo) siempre se ve: si el hueco es angosto, la pupila se queda en él
+      const hueco0 = cy - ri + 2 * ri * P.sup, hueco1 = cy + ri - 2 * ri * P.inf, holg = pr * 0.3;
+      let py = cy + mirada.y * P.ojo * quieta;
+      if (P.cierre < 0.5) py = hueco1 - hueco0 > 2 * holg ? acotar(py, hueco0 + holg, hueco1 - holg) : (hueco0 + hueco1) / 2;
+      if (fa < 1) {
+        ctx.save(); ctx.globalAlpha *= 1 - fa;
+        ctx.fillStyle = C.tinta;
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = CARA.blanco;
+        ctx.beginPath(); ctx.arc(px + b.dx * pz, py + b.dy * pz, b.r * Math.max(0.8, pz) * P.brillo, 0, Math.PI * 2); ctx.fill();
+        if (P.brillo2 > 0.02) { ctx.globalAlpha *= Math.min(1, P.brillo2); ctx.beginPath(); ctx.arc(px - b.dx * pz * 0.9, py - b.dy * pz * 1.3, b.r * 0.62 * Math.max(0.8, pz), 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+      if (fa > 0) {
+        ctx.save(); ctx.globalAlpha *= fa; ctx.lineJoin = "round";
+        if (forma === "corazon") {
+          const r = pr * 1.22 * salta * (A.sinMovimiento ? 1 : 1 + 0.07 * Math.sin(ahora / 150));
+          corazon(px, py + r * 0.1, r); ctx.fillStyle = CARMIN; ctx.fill(); ctx.strokeStyle = C.tinta; ctx.lineWidth = 1.4 * grueso(); ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.ellipse(px - r * 0.45, py - r * 0.3, r * 0.24, r * 0.15, -0.6, 0, Math.PI * 2); ctx.fill();
+        } else if (forma === "estrella") {
+          const r = pr * 1.32 * salta;
+          estrellaN(px, py, r, 5, 0.46, -Math.PI / 2 + (A.sinMovimiento ? 0 : 0.12 * Math.sin(ahora / 240)));
+          ctx.fillStyle = C.franja; ctx.fill(); ctx.strokeStyle = C.tinta; ctx.lineWidth = 1.5 * grueso(); ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); ctx.arc(px - r * 0.22, py - r * 0.24, r * 0.15, 0, Math.PI * 2); ctx.fill();
+        } else if (forma === "espiral") {
+          const giro = (A.sinMovimiento ? 0 : ahora / 170) * s, R = ri * 0.78 * salta;
+          ctx.strokeStyle = C.tinta; ctx.lineWidth = 2.5 * grueso(); ctx.lineCap = "round"; ctx.beginPath();
+          for (let i = 0; i <= 46; i++) { const u = i / 46, a = giro + u * Math.PI * 5, r = R * u; ctx[i ? "lineTo" : "moveTo"](cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (P.agua > 0.02) { // el borde de abajo, mojado: una media luna celeste y su destello
+        ctx.save(); ctx.globalAlpha *= Math.min(1, P.agua) * 0.6;
+        ctx.fillStyle = CELESTE; ctx.beginPath(); ctx.arc(cx, cy + ri * 1.15, ri * 1.05, Math.PI * 1.12, Math.PI * 1.88); ctx.arc(cx, cy + ri * 0.2, ri * 0.98, Math.PI * 0.82, Math.PI * 0.18, true); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha *= 1.4; ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(cx - ri * 0.35, cy + ri * 0.72, 1.3, 0, Math.PI * 2); ctx.arc(cx + ri * 0.2, cy + ri * 0.8, 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
       if (top > 0.01) { // el de arriba: baja con el borde un poco curvo e inclinado, y su filo de tinta
         const w = ri + 2, tg = Math.tan(ang), y0 = cy - ri + 2 * ri * top, curva = 1 + 3 * (1 - Math.abs(top - 0.5) * 2);
         const yl = y0 - tg * w, yr = y0 + tg * w; // afuera (x local −) y adentro (x local +)
@@ -569,22 +714,27 @@
       ctx.beginPath(); ctx.arc(cx, cy, ri, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
-    if (fundido > 0) { // ojo cerrado: un arco de tinta (∩ feliz, ‿ tranquilo)
+    if (fundido > 0) { // ojo cerrado: un arco de tinta (∩ feliz, ‿ tranquilo), una equis (noqueado) o un pico apretado (> <)
       const l = P.linea, w = ri * 0.95;
       ctx.save();
       ctx.globalAlpha *= fundido;
-      ctx.strokeStyle = C.tinta; ctx.lineWidth = 3.4 * grueso(); ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(cx - w, cy + 3 * l); ctx.quadraticCurveTo(cx, cy - 10 * l, cx + w, cy + 3 * l); ctx.stroke();
+      ctx.strokeStyle = C.tinta; ctx.lineWidth = 3.4 * grueso(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath();
+      if (emo.cerrado === "equis") { const k = w * 0.72; ctx.moveTo(cx - k, cy - k); ctx.lineTo(cx + k, cy + k); ctx.moveTo(cx + k, cy - k); ctx.lineTo(cx - k, cy + k); }
+      else if (emo.cerrado === "apretado") { ctx.moveTo(X(-w * 0.85), cy - w * 0.62); ctx.lineTo(X(w * 0.55), cy); ctx.lineTo(X(-w * 0.85), cy + w * 0.62); }
+      else { ctx.moveTo(cx - w, cy + 3 * l); ctx.quadraticCurveTo(cx, cy - 10 * l, cx + w, cy + 3 * l); }
+      ctx.stroke();
       ctx.restore();
     }
   }
   function ceja(cx, cy, lado, P, c) { // lado −1: la izquierda (tal cual); 1: la derecha (en espejo); c: cierre del párpado
     const alza = Math.max(0, -mirada.y / MIRADA.radio) * 2.2 * (1 - P.cierre) - c * 1.2; // al mirar arriba suben; al parpadear bajan un pelo
     const a = (P.cejaAng * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a), s = -lado, gy = -21; // gira en torno a su centro
+    const tiemblo = A.sinMovimiento ? 0 : P.cejaTiembla * 1.3 * Math.sin(performance.now() / 42 + lado * 1.7);
     const T = (x, y) => {
       y -= P.cejaArco * (1 - (x / 18) ** 2);
       const dy = y - gy;
-      return [cx + s * (x * cs - dy * sn), cy + gy + x * sn + dy * cs + P.cejaDy - alza];
+      return [cx + s * (x * cs - dy * sn), cy + gy + x * sn + dy * cs + P.cejaDy - alza + tiemblo];
     };
     ctx.fillStyle = C.tinta;
     ctx.beginPath();
@@ -597,43 +747,142 @@
     ctx.closePath(); ctx.fill();
   }
   // marcas de la emoción: rayitas amarillas junto a un ojo (sorpresa, alegría, miedo) o un «?» (confusión); saltan al salir
+  // marcas de la emoción: lo que acompaña a los ojos sin ser letra (la «?» de la confusión es la única). Saltan al salir.
   function pintarMarcas(mx, y, ahora) {
+    const quieto = A.sinMovimiento, T = ahora / 1000, tinta = (w) => { ctx.strokeStyle = C.tinta; ctx.lineWidth = w * grueso(); };
     for (const o of Object.values(emo.marcas)) {
       if (o.a < 0.02) continue;
       const m = o.m, k = acotar((ahora - o.t0) / 260, 0, 1), pop = 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); // sale con rebote
-      const esc = (0.35 + 0.65 * pop) * (0.6 + 0.4 * o.a), mueve = A.sinMovimiento ? 0 : Math.sin(ahora / 110) * 0.8;
+      const esc = (0.35 + 0.65 * pop) * (0.6 + 0.4 * o.a), mueve = quieto ? 0 : Math.sin(ahora / 110) * 0.8;
+      const lado = m.lado || 1, P = lado < 0 ? emo.izq : emo.der, ri = 13 * P.ojo, ex = mx + lado * CARA.ojo.dx;
       ctx.save();
       ctx.globalAlpha *= Math.min(1, o.a * 1.4);
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       if (m.t === "chispa") {
-        const P = m.lado < 0 ? emo.izq : emo.der, ri = 13 * P.ojo, ex = mx + m.lado * CARA.ojo.dx;
-        ctx.translate(ex + m.lado * (ri + 6), y + (m.alto === "arriba" ? -ri - 3 : 2) + (m.lado < 0 ? emo.izq : emo.der).cejaDy * 0);
+        ctx.translate(ex + lado * (ri + 6), y + (m.alto === "arriba" ? -ri - 3 : 2));
         ctx.scale(esc, esc);
         const dirs = m.alto === "arriba" ? [[0.3, -1], [0.8, -0.6], [1, -0.1]] : [[0.85, -0.7], [1, 0], [0.85, 0.7]];
         for (const [w, col] of [[5, C.tinta], [2.6, C.franja]]) {
           ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
-          for (const [dx, dy] of dirs) { ctx.moveTo(m.lado * dx * 3, dy * 3); ctx.lineTo(m.lado * dx * (10 + mueve), dy * (10 + mueve)); }
+          for (const [dx, dy] of dirs) { ctx.moveTo(lado * dx * 3, dy * 3); ctx.lineTo(lado * dx * (10 + mueve), dy * (10 + mueve)); }
           ctx.stroke();
         }
       } else if (m.t === "pregunta") {
         ctx.translate(mx + CARA.ojo.dx + 20, y - 31);
-        ctx.rotate(A.sinMovimiento ? 0 : Math.sin(ahora / 320) * 0.14);
+        ctx.rotate(quieto ? 0 : Math.sin(ahora / 320) * 0.14);
         ctx.scale(esc, esc);
         ctx.font = "900 26px Rubik, 'Arial Black', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.strokeStyle = C.tinta; ctx.lineWidth = 5; ctx.strokeText("?", 0, 0);
         ctx.fillStyle = C.franja; ctx.fillText("?", 0, 0);
+      } else if (m.t === "destello") { // un brillo de cuatro puntas junto al ojo, que late; y uno chico a su lado
+        const late = quieto ? 1 : 0.82 + 0.18 * Math.sin(T * 6 + lado);
+        ctx.translate(ex + lado * (ri + 9), y - ri - 4); ctx.scale(esc, esc);
+        for (const [dx, dy, r] of [[0, 0, 7.5 * late], [lado * 9, 8, 3.6 * (2 - late)]]) {
+          estrellaN(dx, dy, r, 4, 0.3, 0); ctx.fillStyle = "#FFFFFF"; ctx.fill(); tinta(1.3); ctx.stroke();
+        }
+      } else if (m.t === "lagrima") { // una cinta de lágrimas que baja por la cara, con brillos que corren, y gotas que saltan abajo
+        const corre = quieto ? 0.3 : (T * 1.4 + (lado > 0 ? 0.5 : 0)) % 1, largo = 44, onda = (v) => (quieto ? 0 : Math.sin(v * 0.22 + T * 7 + lado) * 1.1);
+        ctx.translate(ex + lado * 4, y + 4); ctx.scale(esc, esc);
+        ctx.beginPath(); ctx.moveTo(-3.4, 0);
+        for (let v = 4; v <= largo; v += 4) ctx.lineTo(-3.4 - v * 0.02 + onda(v), v);
+        ctx.quadraticCurveTo(onda(largo), largo + 6, 3.4 + largo * 0.02 + onda(largo), largo);
+        for (let v = largo - 4; v >= 0; v -= 4) ctx.lineTo(3.4 + v * 0.02 + onda(v), v);
+        ctx.closePath(); ctx.fillStyle = CELESTE; ctx.fill(); tinta(1.3); ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.5; ctx.beginPath();
+        for (const d of [0, 0.5]) { const v = ((corre + d) % 1) * (largo - 8); ctx.moveTo(-1 + onda(v), v + 1); ctx.lineTo(-1 + onda(v + 6), v + 7); }
+        ctx.stroke();
+        for (const d of [0, 0.5]) { // las gotas que saltan hacia afuera
+          const u = (corre + d) % 1, gx = lado * (4 + u * 13), gy = largo + 2 - Math.sin(u * Math.PI) * 9 + u * 9;
+          ctx.save(); ctx.globalAlpha *= 1 - u * u; gota(gx, gy, 2.6); ctx.fillStyle = CELESTE; ctx.fill(); tinta(1.1); ctx.stroke(); ctx.restore();
+        }
+      } else if (m.t === "sudor") { // una gota que resbala por la sien
+        const baja = quieto ? 0.3 : (T * 0.7 + (lado > 0 ? 0 : 0.4)) % 1;
+        ctx.translate(ex + lado * (ri + 12), y - ri - 6 + baja * 16); ctx.scale(esc, esc);
+        ctx.globalAlpha *= 1 - Math.pow(baja, 3);
+        gota(0, 0, 4.4); ctx.fillStyle = CELESTE; ctx.fill(); tinta(1.3); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); ctx.arc(-1.4, 0.5, 1.2, 0, Math.PI * 2); ctx.fill();
+      } else if (m.t === "vena") { // la marca de la rabia: cuatro ganchos rojos que laten
+        const late = quieto ? 1 : 1 + 0.14 * Math.sin(T * 14);
+        ctx.translate(ex + lado * (ri + 9), y - ri - 13); ctx.scale(esc * late, esc * late);
+        for (const [w, col] of [[5.2, C.tinta], [2.8, CARMIN]]) {
+          ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+          for (const a of [0, 1, 2, 3]) { const c0 = Math.cos((a * Math.PI) / 2), s0 = Math.sin((a * Math.PI) / 2), q = (x, yy) => [x * c0 - yy * s0, x * s0 + yy * c0];
+            const [x1, y1] = q(2.2, 7.5), [x2, y2] = q(2.2, 2.2), [x3, y3] = q(7.5, 2.2); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(x2, y2, x3, y3); }
+          ctx.stroke();
+        }
+      } else if (m.t === "orbita") { // tres estrellas dando vueltas sobre la cabeza
+        ctx.translate(mx, y - 40); ctx.scale(esc, esc);
+        const est = [0, 1, 2].map((i) => { const a = (quieto ? 0.4 : T * 3.1) + (i * Math.PI * 2) / 3; return { x: Math.cos(a) * 44, z: Math.sin(a), y: Math.sin(a) * 8 }; }).sort((p, q) => p.z - q.z);
+        for (const e of est) { const r = 6.4 + 2.2 * e.z; estrellaN(e.x, e.y, r, 5, 0.46); ctx.fillStyle = C.franja; ctx.globalAlpha = Math.min(1, o.a * 1.4) * (0.7 + 0.3 * (e.z + 1) / 2); ctx.fill(); tinta(1.3); ctx.stroke(); }
+      } else if (m.t === "burbujas") { // el sueño: burbujas que suben y crecen
+        ctx.translate(mx + CARA.ojo.dx + 22, y - 22); ctx.scale(esc, esc);
+        for (const i of [0, 1, 2]) {
+          const u = quieto ? i / 3 + 0.15 : (T * 0.35 + i / 3) % 1, r = 2.6 + u * 6.5;
+          ctx.globalAlpha = Math.min(1, o.a * 1.4) * (1 - Math.pow(u, 2.2));
+          ctx.beginPath(); ctx.arc(u * 12 + Math.sin(u * 6 + i) * 2.5, -u * 34, r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(226,243,255,.88)"; ctx.fill(); tinta(1.3); ctx.stroke();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(u * 12 - r * 0.35, -u * 34 - r * 0.35, r * 0.2, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (m.t === "corazones") { // corazoncitos que suben
+        ctx.translate(mx, y - 30); ctx.scale(esc, esc);
+        for (const i of [0, 1, 2]) {
+          const u = quieto ? 0.25 + i * 0.25 : (T * 0.5 + i / 3) % 1, lx = (i - 1) * 38 + Math.sin(u * 5 + i * 2) * 5, r = 4.2 + (i % 2) * 1.6;
+          ctx.globalAlpha = Math.min(1, o.a * 1.4) * Math.sin(u * Math.PI);
+          corazon(lx, -u * 30, r); ctx.fillStyle = CARMIN; ctx.fill(); tinta(1.2); ctx.stroke();
+        }
+      } else if (m.t === "vapor") { // dos resoplidos que salen por arriba, a los lados
+        for (const sx of [-1, 1]) {
+          const u = quieto ? 0.4 : (T * 1.1 + (sx > 0 ? 0.5 : 0)) % 1;
+          ctx.save(); ctx.translate(mx + sx * (CARA.ojo.dx + 30 + u * 16), y - 24 - u * 20); ctx.scale(sx * esc * (0.75 + u * 0.7), esc * (0.75 + u * 0.7));
+          ctx.globalAlpha = Math.min(1, o.a * 1.4) * (1 - Math.pow(u, 4));
+          nube([[-5, 0, 5], [2, -3.5, 6.2], [8.5, 0.5, 4.6]]);
+          ctx.restore();
+        }
+      } else if (m.t === "rayos") { // el susto: rayas que saltan hacia arriba
+        ctx.translate(mx, y - 30); ctx.scale(esc, esc);
+        const largo = 11 + (quieto ? 0 : 3 * Math.sin(T * 22));
+        for (const [w, col] of [[5, C.tinta], [2.6, C.franja]]) {
+          ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+          for (const a of [-1.15, -0.6, 0, 0.6, 1.15]) { const dx = Math.sin(a), dy = -Math.cos(a); ctx.moveTo(dx * 30, dy * 8 - 2); ctx.lineTo(dx * (30 + largo), dy * (8 + largo) - 2); }
+          ctx.stroke();
+        }
+      } else if (m.t === "soplo") { // el alivio: un suspiro que se aleja
+        const u = quieto ? 0.4 : (T * 0.8) % 1;
+        ctx.translate(mx + CARA.ojo.dx - 6 + u * 16, y + 24 - u * 7); ctx.scale(esc * (0.75 + u * 0.7), esc * (0.75 + u * 0.7));
+        ctx.globalAlpha *= 1 - Math.pow(u, 3);
+        nube([[0, 0, 5.4], [7.5, -2.2, 4.4], [13, 0.8, 3.2]]);
       }
       ctx.restore();
+    }
+  }
+  // lo que va bajo el ojo: la ojera (sueño, aburrimiento) y el rubor (amor, vergüenza, esfuerzo)
+  function bajoOjo(cx, cy, lado, P) {
+    const ri = 13 * P.ojo;
+    if (P.ojera > 0.02) {
+      ctx.save(); ctx.globalAlpha *= Math.min(1, P.ojera) * 0.5; ctx.strokeStyle = C.tinta; ctx.lineWidth = 1.5 * grueso(); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(cx, cy + 2, ri + 3.5, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy + 3, ri + 6.5, Math.PI * 0.32, Math.PI * 0.68); ctx.stroke();
+      ctx.restore();
+    }
+    if (P.rubor > 0.02) {
+      const bx = cx + lado * 7, by = cy + ri + 7;
+      ctx.save(); ctx.globalAlpha *= Math.min(1, P.rubor);
+      ctx.fillStyle = "rgba(229,53,75,.42)"; ctx.beginPath(); ctx.ellipse(bx, by, 10, 4.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "rgba(160,20,45,.55)"; ctx.lineWidth = 1.2; ctx.lineCap = "round"; ctx.beginPath();
+      for (const dx of [-4.5, 0, 4.5]) { ctx.moveTo(bx + dx + 1.4, by - 2.4); ctx.lineTo(bx + dx - 1.4, by + 2.4); }
+      ctx.stroke(); ctx.restore();
     }
   }
   function pintarCara(f) {
     if (!f) return;
     const mx = (f.x0 + f.x1) / 2, y = f.y0 + CARA.ojo.y, ahora = performance.now();
-    // el centro de la cara en u del lienzo (el puntero viene en esas u), pase lo que pase con la vista o el temblor
     moverEmocion(ahora);
     moverMirada(ahora, enEscenario(mx, y));
     const c = cierre(ahora) * (1 - Math.max(emo.izq.cierre, emo.der.cierre)); // con los ojos cerrados no parpadea
     ctx.save();
+    const tb = A.sinMovimiento ? 0 : Math.max(emo.izq.tiembla, emo.der.tiembla); // la cara entera tiembla (pánico, furia, esfuerzo)
+    if (tb > 0.02) ctx.translate(Math.sin(ahora / 31) * 1.3 * tb, Math.cos(ahora / 27) * 1.0 * tb);
+    for (const lado of [-1, 1]) bajoOjo(mx + lado * CARA.ojo.dx, y, lado, lado < 0 ? emo.izq : emo.der);
     for (const lado of [-1, 1]) ojo(mx + lado * CARA.ojo.dx, y, lado, lado < 0 ? emo.izq : emo.der, c);
     for (const lado of [-1, 1]) ceja(mx + lado * CARA.ojo.dx, y, lado, lado < 0 ? emo.izq : emo.der, c); // encima: el enojo las baja sobre el ojo
     pintarMarcas(mx, y, ahora);
@@ -662,6 +911,19 @@
       case "tristeza": r.vaiven = 0.35; r.freno = 1.5; r.bias = -0.06; break; // cuelgan flojas
       case "duda": if (!der) r.tau = 18 * Math.sin(TAU * 2.2 * t); r.vaiven = 0.6; break; // una golpetea
       case "confusion": if (der) r.tau = 14 * Math.sin(TAU * 1.3 * t); r.vaiven = 0.7; break;
+    }
+    switch (e) { // #104: las veinte nuevas, por familias
+      case "amor": case "asombro": case "orgullo": r.tau = 13 * Math.sin(TAU * 1.5 * t + (der ? Math.PI : 0)); r.vaiven = 0.6; break;   // pataditas contentas
+      case "guino": case "picardia": if (der) r.tau = 14 * Math.sin(TAU * 1.6 * t); r.vaiven = 0.7; break;                          // una se mece, confiada
+      case "mareo": r.tau = 26 * Math.sin(TAU * 0.9 * t + p.fase * 2.5); r.vaiven = 1.4; r.freno = 0.5; break;                        // dan vueltas flojas
+      case "noqueado": r.vaiven = 0.2; r.freno = 2.2; r.bias = 0.22; break;                                                          // cuelgan abiertas, sin fuerza
+      case "sueno": case "alivio": case "ternura": r.vaiven = 0.7; r.lento = 1.8; r.freno = 0.8; break;                               // se mecen despacio
+      case "aburrimiento": case "fastidio": case "sospecha": if (!der) r.tau = 17 * Math.sin(TAU * 2.1 * t); r.vaiven = 0.5; break;   // una golpetea
+      case "verguenza": case "llanto": r.vaiven = 0.3; r.freno = 1.6; r.bias = -0.12; break;                                          // juntas, encogidas
+      case "nervios": r.tau = 70 * Math.sin(TAU * 7 * t + p.fase * 3); r.bias = -0.05; r.vaiven = 0.4; break;                         // tiemblan un poco
+      case "panico": r.tau = 190 * Math.sin(TAU * 9.5 * t + p.fase * 3); r.bias = 0.1; r.vaiven = 0.3; break;                         // patalean
+      case "furia": { const n = Math.floor(t / 0.55), f = (t % 0.55) / 0.55; if ((n % 2 === 0) === der && f < 0.09) r.tau = 240 * p.lado; r.vaiven = 0.5; break; } // patadas seguidas
+      case "esfuerzo": case "concentracion": r.vaiven = 0.2; r.freno = 1.9; r.bias = e === "esfuerzo" ? 0.14 : -0.05; if (e === "esfuerzo") r.tau = 40 * Math.sin(TAU * 11 * t + p.fase); break; // tiesas
     }
     if (e === "enojo") r.tau *= p.lado; // la patada va hacia afuera
     return r;

@@ -22,3 +22,19 @@
   box-shadow: inset 0 0 0 5px #FFD753, inset 0 0 0 9px #191C41, inset 0 5px 0 rgba(255,255,255,.12); }
 html[data-escritura="han"] #ui .nv-pantalla .nv-volver { font-family: "ZCOOL QingKe HuangYou", sans-serif; }
 html[data-escritura="devanagari"] #ui .nv-pantalla .nv-volver { font-family: "Rajdhani", sans-serif; font-weight: 700; }
+
+/* «Seguir a la sección siguiente» fuera del fin de ronda (#102): arriba a la derecha, amarillo, con la barra que se vacía
+   mientras cuenta para entrar sola (N.botonSigue; hoy lo usa el ranking) */
+#ui .nv-pantalla .nv-sigue { position: absolute; z-index: 3; right: calc(40px + var(--mo-seg-der, 0px)); top: calc(20px + var(--mo-seg-arr, 0px)); height: 68px; margin: 0; padding: 0 16px 6px 22px; border: 0;
+  display: flex; align-items: center; gap: 10px; -webkit-appearance: none; appearance: none; cursor: pointer; overflow: hidden; pointer-events: auto;
+  background: #FFD753; color: #191C41; font: 400 calc(24px * var(--t-x, 1))/1 var(--t-boton, "Russo One", sans-serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  box-shadow: inset 0 5px 0 rgba(255,255,255,.4), inset 0 -6px 0 rgba(0,0,0,.16); -webkit-tap-highlight-color: transparent; }
+#ui .nv-pantalla .nv-sigue svg { width: 28px; height: 28px; flex: none; }
+#ui .nv-pantalla .nv-sigue .cuenta { position: absolute; left: 0; bottom: 0; height: 7px; width: calc(var(--resta, 1) * 100%); background: #191C41; }
+#ui .nv-pantalla .nv-sigue.is-quieto .cuenta { display: none; }
+#ui .nv-pantalla .nv-sigue:is(.is-presionado, :active) { transform: translateY(3px); }
+#ui .nv-pantalla .nv-sigue:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #191C41, inset 0 0 0 7px #fff; }
+@media (hover: hover) { #ui .nv-pantalla .nv-sigue:hover { background: #FFE27A; } }
+html[data-escritura="han"] #ui .nv-pantalla .nv-sigue { font-family: "ZCOOL QingKe HuangYou", sans-serif; }
+html[data-escritura="devanagari"] #ui .nv-pantalla .nv-sigue { font-family: "Rajdhani", sans-serif; font-weight: 700; }
